@@ -1,0 +1,143 @@
+Dưới đây là mã nguồn Java hoàn chỉnh áp dụng **Factory Pattern** cho bài toán bộ phân tích dữ liệu (Data Parser). 
+
+Code được viết theo hướng đơn giản, dễ hiểu, có đầy đủ Javadoc và chú thích thích hợp cho sinh viên học lập trình.
+
+### 1. Code Implementation
+
+```java
+/**
+ * Interface chung cho tất cả các bộ phân tích dữ liệu.
+ * Mọi parser cụ thể đều phải tuân theo hợp đồng (contract) này.
+ */
+interface Parser {
+    /**
+     * Phân tích chuỗi văn bản đầu vào theo định dạng tương ứng.
+     * 
+     * @param text Chuỗi dữ liệu cần phân tích
+     * @return Chuỗi kết quả sau khi đã phân tích
+     */
+    String parse(String text);
+}
+
+/**
+ * Bộ phân tích dữ liệu định dạng JSON.
+ */
+class JsonParser implements Parser {
+    @Override
+    public String parse(String text) {
+        // Logic giả lập việc phân tích JSON
+        return "[JSON Parser] Đã phân tích dữ liệu: " + text;
+    }
+}
+
+/**
+ * Bộ phân tích dữ liệu định dạng XML.
+ */
+class XmlParser implements Parser {
+    @Override
+    public String parse(String text) {
+        // Logic giả lập việc phân tích XML
+        return "[XML Parser] Đã phân tích dữ liệu: " + text;
+    }
+}
+
+/**
+ * Bộ phân tích dữ liệu định dạng CSV.
+ */
+class CsvParser implements Parser {
+    @Override
+    public String parse(String text) {
+        // Logic giả lập việc phân tích CSV
+        return "[CSV Parser] Đã phân tích dữ liệu: " + text;
+    }
+}
+
+/**
+ * Factory class chịu trách nhiệm tạo ra các đối tượng Parser 
+ * dựa trên định dạng (format) được truyền vào.
+ * Giúp code ở tầng client không cần phải gọi từ khóa 'new' trực tiếp.
+ */
+class ParserFactory {
+
+    /**
+     * Tạo và trả về đối tượng Parser phù hợp với format.
+     * 
+     * @param format Loại định dạng dữ liệu ("json", "xml", "csv")
+     * @return Đối tượng Parser tương ứng
+     * @throws IllegalArgumentException nếu format không được hỗ trợ
+     */
+    public static Parser create(String format) {
+        // Kiểm soát trường hợp đầu vào là null để tránh lỗi NullPointerException
+        if (format == null) {
+            throw new IllegalArgumentException("Định dạng parser không được để trống!");
+        }
+
+        // Chuyển về chữ thường để không phân biệt hoa/thường (ví dụ: "JSON" hay "json" đều được)
+        String normalizedFormat = format.trim().toLowerCase();
+
+        // Sử dụng switch-case để khởi tạo object tương ứng
+        switch (normalizedFormat) {
+            case "json":
+                return new JsonParser();
+            case "xml":
+                return new XmlParser();
+            case "csv":
+                return new CsvParser();
+            default:
+                // Bắn ngoại lệ nếu người dùng nhập sai định dạng
+                throw new IllegalArgumentException("Không hỗ trợ định dạng parser: '" + format + "'");
+        }
+    }
+}
+
+/**
+ * Class Main để chạy thử nghiệm (Demo) cách sử dụng Factory Pattern.
+ */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== CHƯƠNG TRÌNH DEMO PARSER FACTORY ===\n");
+
+        // 1. Sử dụng JsonParser thông qua Factory
+        try {
+            Parser jsonParser = ParserFactory.create("json");
+            String jsonResult = jsonParser.parse("{name: \"An\", age: 20}");
+            System.out.println(jsonResult);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Lỗi: " + e.getMessage());
+        }
+
+        // 2. Sử dụng XmlParser thông qua Factory
+        try {
+            Parser xmlParser = ParserFactory.create("XML"); // Thử nghiệm chữ hoa
+            String xmlResult = xmlParser.parse("<name>Bình</name>");
+            System.out.println(xmlResult);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Lỗi: " + e.getMessage());
+        }
+
+        // 3. Sử dụng CsvParser thông qua Factory
+        try {
+            Parser csvParser = ParserFactory.create("csv");
+            String csvResult = csvParser.parse("Cuong, 22, Ha Noi");
+            System.out.println(csvResult);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Lỗi: " + e.getMessage());
+        }
+
+        // 4. Thử nghiệm truyền sai định dạng để bắt ngoại lệ (Exception)
+        try {
+            System.out.println("\nĐang thử nghiệm định dạng không hợp lệ...");
+            Parser invalidParser = ParserFactory.create("yaml"); 
+            invalidParser.parse("dữ liệu mẫu");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Đã bắt được ngoại lệ thành công: " + e.getMessage());
+        }
+    }
+}
+```
+
+### 2. Giải thích nhanh cho sinh viên:
+* **Interface `Parser`**: Định nghĩa một "chuẩn chung". Bất kỳ class parser nào muốn tham gia vào hệ thống đều phải tuân theo interface này (phải có hàm `parse`).
+* **Các class cụ thể (`JsonParser`, `XmlParser`, `CsvParser`)**: Thực hiện các logic phân tích riêng biệt cho từng định dạng.
+* **`ParserFactory`**: Đây là cốt lõi của **Factory Pattern**. Thay vì để code chính (Client) phải dùng từ khóa `new JsonParser()` hay `new XmlParser()` (gây phụ thuộc chặt chẽ), chúng ta ủy quyền việc tạo object cho `ParserFactory.create(format)`. Factory sẽ quyết định trả về class nào dựa vào tham số đầu vào.
+* **Tính linh hoạt**: Khi sau này bạn muốn thêm định dạng mới (ví dụ: `YamlParser`), bạn chỉ cần tạo class `YamlParser implements Parser` và thêm một `case "yaml"` vào Factory mà không cần sửa đổi code ở các phần khác.

@@ -1,0 +1,121 @@
+Dưới đây là toàn bộ mã nguồn Java áp dụng **Factory Pattern** để tạo các đối tượng động vật, được thiết kế trực quan, dễ hiểu và phù hợp cho sinh viên.
+
+### 1. Mã nguồn chi tiết
+
+```java
+/**
+ * Interface chung cho tất cả các loài động vật.
+ * Mọi class động vật cụ thể đều phải triển khai (implement) interface này.
+ */
+interface Animal {
+    /**
+     * Hành vi phát ra tiếng kêu của động vật.
+     * 
+     * @return Chuỗi mô tả tiếng kêu.
+     */
+    String speak();
+}
+
+/**
+ * Class đại diện cho loài Chó.
+ */
+class Dog implements Animal {
+    @Override
+    public String speak() {
+        return "Gâu gâu!";
+    }
+}
+
+/**
+ * Class đại diện cho loài Mèo.
+ */
+class Cat implements Animal {
+    @Override
+    public String speak() {
+        return "Meo meo!";
+    }
+}
+
+/**
+ * Class đại diện cho loài Chim.
+ */
+class Bird implements Animal {
+    @Override
+    public String speak() {
+        return "Hót líu lo!";
+    }
+}
+
+/**
+ * Factory class có nhiệm vụ tạo ra các đối tượng động vật dựa trên yêu cầu.
+ * Giúp ẩn đi logic khởi tạo phức tạp khỏi class chính (Main).
+ */
+class AnimalFactory {
+
+    /**
+     * Phương thức tạo động vật dựa vào chuỗi truyền vào (type).
+     * 
+     * @ Loại động vật cần tạo ("dog", "cat", "bird")
+     * @return Đối tượng tương ứng kiểu Animal
+     * @throws IllegalArgumentException nếu loại truyền vào không hợp lệ
+     */
+    public static Animal createAnimal(String type) {
+        // Kiểm tra nếu type bị null để tránh lỗi NullPointerException
+        if (type == null) {
+            throw new IllegalArgumentException("Loại động vật không được để trống (null)!");
+        }
+
+        // Chuyển đổi về chữ thường để không bị phân biệt hoa/thường (Ví dụ: "Dog" hay "DOG" đều được)
+        switch (type.toLowerCase()) {
+            case "dog":
+                return new Dog();
+            case "cat":
+                return new Cat();
+            case "bird":
+                return new Bird();
+            default:
+                // Ném ngoại lệ nếu người dùng nhập sai loại
+                throw new IllegalArgumentException("Loại động vật không hợp lệ: '" + type + "'. Các loại được hỗ trợ: dog, cat, bird.");
+        }
+    }
+}
+
+/**
+ * Class để chạy chương trình demo.
+ */
+public class AnimalFactoryDemo {
+    public static void main(String[] args) {
+        System.out.println("=== BẮT ĐẦU DEMO ANIMAL FACTORY ===");
+
+        // 1. Tạo một con Chó thông qua Factory
+        Animal myDog = AnimalFactory.createAnimal("dog");
+        System.out.println("Động vật 1 (dog kêu): " + myDog.speak());
+
+        // 2. Tạo một con Mèo thông qua Factory
+        Animal myCat = AnimalFactory.createAnimal("CAT"); // Thử nghiệm chữ hoa
+        System.out.println("Động vật 2 (CAT kêu): " + myCat.speak());
+
+        // 3. Tạo một con Chim thông qua Factory
+        Animal myBird = AnimalFactory.createAnimal("bird");
+        System.out.println("Động vật 3 (bird kêu): " + myBird.speak());
+
+        // 4. Thử nghiệm nhập sai loại để xem Factory xử lý ngoại lệ như thế nào
+        try {
+            System.out.println("\nĐang thử tạo một loài động vật không tồn tại ('fish')...");
+            Animal unknown = AnimalFactory.createAnimal("fish");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bắt được lỗi thành công: " + e.getMessage());
+        }
+    }
+}
+```
+
+---
+
+### 2. Giải thích ngắn gọn cho sinh viên:
+
+1. **`Animal` (Interface):** Định nghĩa một "chuẩn chung". Bất kỳ con vật nào cũng phải biết phát ra tiếng kêu (`speak`).
+2. **`Dog`, `Cat`, `Bird` (Classes):** Là các cài đặt cụ thể của interface `Animal`. Mỗi loài sẽ có tiếng kêu riêng.
+3. **`AnimalFactory` (Factory):** Đây là "nhà máy". Thay vì dùng từ khóa `new Dog()` trực tiếp ở nhiều nơi trong code, chúng ta đưa tham số `"dog"`, `"cat"` vào factory và nhờ nó trả về con vật ứng với yêu cầu. 
+4. **Lợi ích:** 
+   - Nếu sau này muốn thêm con vật mới (ví dụ: `Duck`), chúng ta chỉ cần tạo class `Duck implements Animal` và thêm 1 dòng `case "duck"` trong Factory. Code ở `main` hoàn toàn không bị ảnh hưởng.

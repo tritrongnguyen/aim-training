@@ -1,0 +1,139 @@
+Dưới đây là toàn bộ mã nguồn Java minh họa **Factory Pattern** được viết theo hướng đơn giản, dễ hiểu, rất phù hợp cho sinh viên bắt đầu học lập trình.
+
+### 1. Source Code
+
+```java
+/**
+ * Bước 1: Khai báo interface chung cho tất cả các loại Logger.
+ * Mọi loại logger cụ thể đều phải tuân theo chuẩn này.
+ */
+interface MessageLogger {
+    /**
+     * Ghi lại một thông điệp log.
+     * 
+     * @param message Nội dung thông điệp cần ghi
+     */
+    void log(String message);
+}
+
+/**
+ * Bước 2: Tạo các class cụ thể implement interface MessageLogger.
+ */
+
+// Logger ghi thông báo ra màn hình console (màn hình đen/terminal)
+class ConsoleLogger implements MessageLogger {
+    @Override
+    public void log(String message) {
+        System.out.println("[CONSOLE LOG]: " + message);
+    }
+}
+
+// Logger ghi thông báo vào tập tin (file) trên máy tính
+class FileLogger implements MessageLogger {
+    @Override
+    public void log(String message) {
+        // Trong thực tế sẽ có code ghi ra file, ở đây ta in ra màn hình để demo
+        System.out.println("[FILE LOG]: Đang ghi vào tệp tin hệ thống... " + message);
+    }
+}
+
+/**
+ * Logger ghi thông báo lên hệ thống đám mây (Cloud storage).
+ */
+class CloudLogger implements MessageLogger {
+    @Override
+    public void log(String message) {
+        // Trong thực tế sẽ có code gửi dữ liệu lên server cloud, ở đây ta in ra để demo
+        System.out.println("[CLOUD LOG]: Đang đẩy dữ liệu lên đám mây... " + message);
+    }
+}
+
+/**
+ * Bước 3: Xây dựng Factory Class chịu trách nhiệm tạo ra đối tượng Logger.
+ * Nhiệm vụ của Factory là che giấu sự phức tạp khi khởi tạo đối tượng.
+ */
+class LoggerFactory {
+
+    /**
+     * Phương thức tĩnh (static) để tạo và trả về loại logger dựa trên tham số đầu vào.
+     * 
+     * @param target Loại logger muốn tạo ("console", "file", hoặc "cloud")
+     * @return Một đối tượng kiểu MessageLogger tương ứng
+     * @throws IllegalArgumentException Nếu tham số truyền vào không hợp lệ
+     */
+    public static MessageLogger create(String target) {
+        // Nếu người dùng truyền vào giá trị null, ta chuyển về chuỗi rỗng để tránh lỗi NullPointerException
+        if (target == null) {
+            throw new IllegalArgumentException("Loại logger không được để trống!");
+        }
+
+        // Sử dụng cấu trúc switch-case để kiểm tra và trả về đối tượng phù hợp
+        // toLowerCase() giúp không bị lỗi nếu người dùng gõ hoa/thường lẫn lộn (VD: "Console", "CONSOLE")
+        switch (target.toLowerCase()) {
+            case "console":
+                return new ConsoleLogger();
+                
+            case "file":
+                return new FileLogger();
+                
+            case "cloud":
+                return new CloudLogger();
+                
+            default:
+                // Nếu gõ sai tên, ném ra ngoại lệ để báo lỗi rõ ràng cho lập trình viên biết
+                throw new IllegalArgumentException("Loại logger không hợp lệ: '" + target + "'. Chỉ chấp nhận: console, file, cloud.");
+        }
+    }
+}
+
+/**
+ * Bước 4: Viết hàm main để chạy thử nghiệm (Demo) chương trình.
+ */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== BẮT ĐẦU CHẠY DEMO FACTORY PATTERN ==-\n");
+
+        try {
+            // 1. Tạo ConsoleLogger thông qua Factory
+            MessageLogger consoleLogger = LoggerFactory.create("console");
+            consoleLogger.log("Hệ thống khởi động thành công.");
+
+            // 2. Tạo FileLogger thông qua Factory (thử viết hoa để test tính năng toLowerCase)
+            MessageLogger fileLogger = LoggerFactory.create("FILE");
+            fileLogger.log("Đã lưu lịch sử giao dịch của người dùng.");
+
+            // 3. Tạo CloudLogger thông qua Factory
+            MessageLogger cloudLogger = LoggerFactory.create("cloud");
+            cloudLogger.log("Đồng bộ dữ liệu lên máy chủ từ xa.");
+
+            System.out.println("\n--- Thử nghiệm truyền sai loại logger ---");
+            // 4. Thử truyền sai tên để xem chương trình báo lỗi như thế nào
+            MessageLogger unknownLogger = LoggerFactory.create("database");
+            unknownLogger.log("Dòng này sẽ không chạy được.");
+
+        } catch (IllegalArgumentException e) {
+            // Bắt lỗi khi người dùng nhập sai type
+            System.err.println("LỖI: " + e.getMessage());
+        }
+        
+        System.out.println("\n=== KẾT THÚC DEMO ===");
+    }
+}
+```
+
+---
+
+### 2. Kết quả khi chạy chương trình (Output)
+
+```text
+=== BẮT ĐẦU CHẠY DEMO FACTORY PATTERN ===
+
+[CONSOLE LOG]: Hệ thống khởi động thành công.
+[FILE LOG]: Đang ghi vào tệp tin hệ thống... Đã lưu lịch sử giao dịch của người dùng.
+[CLOUD LOG]: Đang đẩy dữ liệu lên đám mây... Đồng bộ dữ liệu lên máy chủ từ xa.
+
+--- Thử nghiệm truyền sai loại logger ---
+LỖI: Loại logger không hợp lệ: 'database'. Chỉ chấp nhận: console, file, cloud.
+
+=== KẾT THÚC DEMO ===
+```

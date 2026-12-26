@@ -1,0 +1,338 @@
+[
+  {
+    "version": "v1",
+    "item": "H01",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H01",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H01",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H01",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H02",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": false,
+      "main_method": true
+    },
+    "score": 0.8,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H02",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H02",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H02",
+    "run": 2,
+    "checks": {
+      "compiles": false,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": false,
+      "main_method": true
+    },
+    "score": 0.6,
+    "compile_error": "/var/folders/f3/2snrfx6x0v96_v70pq6v1m_m0000gn/T/fewshot-ve65oL/Eval.java:96: error: cannot find symbol\n                System.n.println(\"Tiếng kêu: \" + animal.speak());\n                      ^\n  symbol:   variable n\n  location: class System\n1 error"
+  },
+  {
+    "version": "v1",
+    "item": "H03",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H03",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H03",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H03",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H04",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H04",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H04",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H04",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H05",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H05",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H05",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H05",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H06",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v1",
+    "item": "H06",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H06",
+    "run": 1,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  },
+  {
+    "version": "v2",
+    "item": "H06",
+    "run": 2,
+    "checks": {
+      "compiles": true,
+      "names_all": true,
+      "illegal_argument": true,
+      "javadoc": true,
+      "main_method": true
+    },
+    "score": 1,
+    "compile_error": ""
+  }
+]

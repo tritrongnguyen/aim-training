@@ -1,0 +1,32 @@
+[
+  {
+    "id": "H01",
+    "tac_vu": "Viết code Java áp dụng Factory pattern để tạo đối tượng kết nối cơ sở dữ liệu. Interface DatabaseConnection có method connect() trả về String mô tả kết nối. Các class MySqlConnection, PostgresConnection, SqliteConnection implements interface này. DatabaseConnectionFactory.create(String type) trả về đúng loại kết nối theo type (mysql, postgres, sqlite).",
+    "ten_bat_buoc": ["DatabaseConnection", "MySqlConnection", "PostgresConnection", "SqliteConnection", "DatabaseConnectionFactory"]
+  },
+  {
+    "id": "H02",
+    "tac_vu": "Viết code Java áp dụng Factory pattern để tạo động vật. Interface Animal có method speak() trả về String. Các class Dog, Cat, Bird implements interface này. AnimalFactory.create(String type) trả về đúng loại động vật theo type (dog, cat, bird).",
+    "ten_bat_buoc": ["Animal", "Dog", "Cat", "Bird", "AnimalFactory"]
+  },
+  {
+    "id": "H03",
+    "tac_vu": "Viết code Java áp dụng Factory pattern để tạo bộ xuất báo cáo. Interface Report có method export(String content) trả về String. Các class PdfReport, CsvReport, JsonReport implements interface này. ReportFactory.create(String format) trả về đúng loại báo cáo theo format (pdf, csv, json).",
+    "ten_bat_buoc": ["Report", "PdfReport", "CsvReport", "JsonReport", "ReportFactory"]
+  },
+  {
+    "id": "H04",
+    "tac_vu": "Viết code Java áp dụng Factory pattern để tạo chính sách giảm giá. Interface Discount có method apply(double price) trả về double là giá sau giảm. Các class PercentageDiscount, FixedDiscount, NoDiscount implements interface này. DiscountFactory.create(String type) trả về đúng loại giảm giá theo type (percentage, fixed, none).",
+    "ten_bat_buoc": ["Discount", "PercentageDiscount", "FixedDiscount", "NoDiscount", "DiscountFactory"]
+  },
+  {
+    "id": "H05",
+    "tac_vu": "Viết code Java áp dụng Factory pattern để tạo bộ ghi log. Interface MessageLogger có method log(String message). Các class ConsoleLogger, FileLogger, CloudLogger implements interface này. LoggerFactory.create(String target) trả về đúng loại logger theo target (console, file, cloud).",
+    "ten_bat_buoc": ["MessageLogger", "ConsoleLogger", "FileLogger", "CloudLogger", "LoggerFactory"]
+  },
+  {
+    "id": "H06",
+    "tac_vu": "Viết code Java áp dụng Factory pattern để tạo bộ phân tích dữ liệu. Interface Parser có method parse(String text) trả về String đã phân tích. Các class JsonParser, XmlParser, CsvParser implements interface này. ParserFactory.create(String format) trả về đúng loại parser theo format (json, xml, csv).",
+    "ten_bat_buoc": ["Parser", "JsonParser", "XmlParser", "CsvParser", "ParserFactory"]
+  }
+]

@@ -1,0 +1,22 @@
+{{tac_vu}}
+
+Bối cảnh: đây là code để sinh viên học lập trình, nên code phải dễ đọc và dễ hiểu.
+
+Dưới đây là một số ví dụ về Factory pattern ở các ngữ cảnh khác nhau, để bạn tham khảo cách trình bày. Không cần bám theo nội dung của chúng.
+
+Ví dụ 1 — Factory tạo thông báo:
+Interface Notification có method send(). Các class EmailNotification, SmsNotification, PushNotification implements interface này. NotificationFactory.create(String type) trả về đúng loại thông báo theo type.
+
+Ví dụ 2 — Factory tạo hình học:
+Interface Shape có method draw(). Các class Circle, Square, Triangle implements interface này. ShapeFactory.create(String type) trả về đúng hình theo type.
+
+Ví dụ 3 — Factory tạo phương thức thanh toán:
+Interface PaymentMethod có method pay(double amount). Các class CreditCard, Paypal, BankTransfer implements interface này. PaymentFactory.create(String type) trả về đúng phương thức theo type.
+
+Yêu cầu về code:
+- Viết code sạch, tên biến và tên class rõ nghĩa.
+- Có comment giải thích những chỗ khó hiểu.
+- Mỗi method có function comment (Javadoc) mô tả mục đích, tham số và giá trị trả về.
+- Nếu nhập type không hợp lệ thì throw IllegalArgumentException với thông báo rõ ràng.
+
+Trả về: toàn bộ code theo yêu cầu, gồm các interface, class và Factory cần thiết. Sau đó đưa một đoạn main ngắn để demo cách dùng.

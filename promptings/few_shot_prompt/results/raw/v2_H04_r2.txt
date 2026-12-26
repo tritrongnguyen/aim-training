@@ -1,0 +1,171 @@
+Chào các em! Hôm nay chúng ta sẽ cùng nhau tìm hiểu về **Factory Design Pattern** thông qua một bài toán rất thực tế trong hệ thống thương mại điện tử: **Hệ thống tạo chính sách giảm giá (Discount System)**.
+
+### Factory Pattern là gì và tại sao chúng ta dùng nó?
+*   **Factory Pattern** thuộc nhóm Creational Pattern (Pattern khởi tạo). Nó cung cấp một cách để đóng gói logic khởi tạo đối tượng.
+*   Thay vì gọi trực tiếp từ khóa `new` ở khắp nơi trong code (gây phụ thuộc chặt - tight coupling), chúng ta sẽ ủy quyền việc tạo object cho một class trung gian gọi là **Factory**.
+*   Khi có thêm loại giảm giá mới, chúng ta chỉ cần tạo class mới mà không cần sửa đổi nhiều ở logic chính (tuân thủ Open/Closed Principle trong SOLID).
+
+Dưới đây là source code hoàn chỉnh, tuân thủ các tiêu chuẩn clean code, có Javadoc và xử lý ngoại lệ cẩn thận để các em dễ dàng học tập.
+
+---
+
+### Source Code Java
+
+```java
+/**
+ * Interface chung cho tất cả các loại chính sách giảm giá.
+ * Áp dụng tính đa hình (Polymorphism) trong OOP.
+ */
+interface Discount {
+    /**
+     * Áp dụng chính sách giảm giá lên giá gốc của sản phẩm.
+     * 
+     * @param price Giá gốc của sản phẩm
+     * @return Giá tiền sau khi đã áp dụng giảm giá
+     */
+    double apply(double price);
+}
+
+/**
+ * Giảm giá theo phần trăm (Ví dụ: giảm 10%, 20%,...).
+ */
+class PercentageDiscount implements Discount {
+    private double percentage; // Tỷ lệ phần trăm giảm (ví dụ: 10.0 nghĩa là 10%)
+
+    /**
+     * Khởi tạo chính sách giảm giá theo phần trăm.
+     * 
+     * @param percentage Tỷ lệ phần trăm giảm giá (0 - 100)
+     */
+    public PercentageDiscount(double percentage) {
+        this.percentage = percentage;
+    }
+
+    @Override
+    public double apply(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Giá sản phẩm không được là số âm.");
+        }
+        // Công thức: Giá sau giảm = Giá gốc * (100 - %giảm) / 100
+        return price * (100 - percentage) / 100;
+    }
+}
+
+/**
+ * Giảm giá một khoản tiền cố định (Ví dụ: giảm trực tiếp 50k, 100k,...).
+ */
+class FixedDiscount implements Discount {
+    private double discountAmount; // Số tiền được giảm cố định
+
+    /**
+     * Khởi tạo chính sách giảm giá cố định.
+     * 
+     * @param discountAmount Số tiền được giảm
+     */
+    public FixedDiscount(double discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
+    @Override
+    public double apply(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Giá sản phẩm không được là số âm.");
+        }
+        // Giá sau giảm không được nhỏ hơn 0
+        double finalPrice = price - discountAmount;
+        return finalPrice < 0 ? 0 : finalPrice;
+    }
+}
+
+/**
+ * Chính sách không giảm giá (giá giữ nguyên).
+ */
+class NoDiscount implements Discount {
+    @Override
+    public double apply(double price) {
+        if (price < 0) {
+            throw new IllegalArgumentException("Giá sản phẩm không được là số âm.");
+        }
+        return price; // Không thay đổi giá
+    }
+}
+
+/**
+ * Factory class chịu trách nhiệm khởi tạo đối tượng Discount dựa trên loại yêu cầu.
+ * Đây là cốt lõi của Factory Pattern.
+ */
+class DiscountFactory {
+
+    /**
+     * Phương thức tĩnh (static method) để tạo ra đối tượng Discount phù hợp.
+     * 
+     * @ loại giảm giá: "percentage", "fixed", hoặc "none"
+     * @param value Giá trị đi kèm (ví dụ: 15 cho 15%, 50.000 cho giảm 50k). 
+     *              Đối với "none", giá trị này có thể bỏ qua (truyền 0).
+     * @return Đối tượng cụ thể implement interface Discount
+     * @throws IllegalArgumentException nếu type truyền vào không hợp lệ
+     */
+    public static Discount create(String type, double value) {
+        // Chuẩn hóa chuỗi đầu vào (bỏ khoảng trắng, chuyển về chữ thường)
+        if (type == null) {
+            throw new IllegalArgumentException("Loại giảm giá không được để trống.");
+        }
+
+        switch (type.trim().toLowerCase()) {
+            case "percentage":
+                return new PercentageDiscount(value);
+            case "fixed":
+                return new FixedDiscount(value);
+            case "none":
+                return new NoDiscount();
+            default:
+                // Xử lý ngoại lệ khi người dùng nhập sai type
+                throw new IllegalArgumentException("Loại giảm giá không hợp lệ: '" + type + 
+                    "'. Các loại hợp lệ là: 'percentage', 'fixed', 'none'.");
+        }
+    }
+}
+
+/**
+ * Class Main để chạy demo chương trình.
+ */
+public class DiscountFactoryDemo {
+    public static void main(String[] args) {
+        double originalPrice = 500.0; // Giá gốc sản phẩm: 500$
+        System.out.println("Giá gốc sản phẩm: " + originalPrice + " $\n");
+
+        try {
+            // 1. Test giảm giá theo phần trăm (Giảm 20%)
+            Discount percentageDiscount = DiscountFactory.create("percentage", 20.0);
+            double price1 = percentageDiscount.apply(originalPrice);
+            System.out.println("1. Áp dụng PercentageDiscount (20%): " + price1 + " $");
+
+            // 2. Test giảm giá cố định (Giảm 50$)
+            Discount fixedDiscount = DiscountFactory.create("fixed", 50.0);
+            double price2 = fixedDiscount.apply(originalPrice);
+            System.out.println("2. Áp dụng FixedDiscount (50 $): " + price2 + " $");
+
+            // 3. Test không giảm giá
+            Discount noDiscount = DiscountFactory.create("none", 0);
+            double price3 = noDiscount.apply(originalPrice);
+            System.out.println("3. Áp dụng NoDiscount: " + price3 + " $");
+
+            // 4. Test trường hợp nhập sai type để xem Factory throw exception
+            System.out.println("\n4. Đang thử nghiệm nhập sai loại giảm giá...");
+            Discount invalidDiscount = DiscountFactory.create("super_sale", 10.0);
+
+        } catch (IllegalArgumentException e) {
+            // Bắt lỗi khi nhập sai type hoặc dữ liệu không hợp lệ
+            System.err.println("LỖI: " + e.getMessage());
+        }
+    }
+}
+```
+
+---
+
+### Lời dặn dò từ giảng viên:
+1. **Tính đóng gói (Encapsulation):** Chú ý cách `DiscountFactory` che giấu toàn bộ logic `new PercentageDiscount(...)` hay `new FixedDiscount(...)`. Client code (`main`) không cần quan tâm đến tên class cụ thể, nó chỉ cần gọi `DiscountFactory.create()`.
+2. **Xử lý ngoại lệ (Exception Handling):** Việc sử dụng `IllegalArgumentException` ở `DiscountFactory` giúp chương trình thông báo lỗi rõ ràng ngay khi người dùng truyền tham số sai, tránh các lỗi ngầm (bugs) khó phát hiện về sau.
+
+Các em hãy copy code này vào IDE (Eclipse, IntelliJ, VS Code) và chạy thử, thử thay đổi các tham số để hiểu sâu hơn nhé!

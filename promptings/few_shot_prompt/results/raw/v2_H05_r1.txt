@@ -1,0 +1,143 @@
+Chào các em! Hôm nay chúng ta sẽ cùng tìm hiểu về **Factory Pattern** — một trong những Design Pattern rất phổ biến thuộc nhóm Creational Pattern (Mẫu thiết kế khởi tạo). 
+
+### Factory Pattern là gì?
+Hãy tưởng tượng Factory Pattern giống như một "nhà máy" sản xuất sản phẩm. Thay vì để đoạn code chính (client code) tự đi gọi lệnh `new` để tạo ra đối tượng một cách thủ công và phụ thuộc chặt chẽ (tight coupling) vào các class cụ thể, chúng ta sẽ giao việc đó cho một class trung gian gọi là **Factory**. Điều này giúp code dễ bảo trì, dễ mở rộng khi có thêm các loại đối tượng mới.
+
+Dưới đây là đoạn code hoàn chỉnh áp dụng Factory Pattern cho bài toán **Hệ thống ghi log (Logger)** mà chúng ta cần giải quyết hôm nay.
+
+---
+
+### Source Code Java
+
+```java
+/**
+ * Định nghĩa Product Interface cho hệ thống ghi log.
+ * Tất cả các loại logger cụ thể đều phải tuân theo interface này.
+ */
+interface MessageLogger {
+    /**
+     * Ghi lại một thông điệp log.
+     * 
+     * @param message Nội dung thông điệp cần ghi
+     */
+    void log(String message);
+}
+
+/**
+ * Concrete Product 1: Ghi log ra màn hình console.
+ */
+class ConsoleLogger implements MessageLogger {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void log(String message) {
+        System.out.println("[CONSOLE LOG]: " + message);
+    }
+}
+
+/**
+ * Concrete Product 2: Ghi log vào file (mô phỏng).
+ */
+class FileLogger implements MessageLogger {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void log(String message) {
+        // Trong thực tế, ở đây sẽ có code ghi nội dung vào tệp tin (file)
+        System.out.println("[FILE LOG]: " + message);
+    }
+}
+
+/**
+ * Concrete Product 3: Ghi log lên dịch vụ đám mây - Cloud (mô phỏng).
+ */
+class CloudLogger implements MessageLogger {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public void log(String message) {
+        // Trong thực tế, ở đây sẽ có code gửi dữ liệu lên server cloud qua API
+        System.out.println("[CLOUD LOG]: " + message);
+    }
+}
+
+/**
+ * Factory Class: Chịu trách nhiệm khởi tạo đối tượng MessageLogger 
+ * dựa trên tham số đầu vào (target).
+ */
+class LoggerFactory {
+
+    /**
+     * Phương thức tạo ra đối tượng logger tương ứng với target được truyền vào.
+     * 
+     * @param target Loại đích ghi log (ví dụ: "console", "file", "cloud")
+     * @return Một thể hiện (instance) của MessageLogger tương ứng
+     * @throws IllegalArgumentException nếu target không hợp lệ
+     */
+    public static MessageLogger create(String target) {
+        // Kiểm tra xem target có bị null hay không để tránh NullPointerException
+        if (target == null) {
+            throw new IllegalArgumentException("Target không được phép là null!");
+        }
+
+        // Sử dụng cấu trúc chuyển đổi chuỗi (chuyển về chữ thường để không phân biệt hoa thường)
+        switch (target.trim().toLowerCase()) {
+            case "console":
+                return new ConsoleLogger();
+            case "file":
+                return new FileLogger();
+            case "cloud":
+                return new CloudLogger();
+            default:
+                // Ném ngoại lệ nếu người dùng nhập sai kiểu
+                throw new IllegalArgumentException("Loại target không hợp lệ: '" + target + 
+                    "'. Các giá trị được phép là: 'console', 'file', 'cloud'.");
+        }
+    }
+}
+
+/**
+ * Class Main để chạy thử nghiệm (Demo).
+ */
+public class LoggerDemo {
+    public static void main(String[] args) {
+        System.out.println("=== BẮT ĐẦU CHẠY DEMO FACTORY PATTERN ===");
+
+        try {
+            // 1. Tạo Console Logger thông qua Factory
+            MessageLogger consoleLogger = LoggerFactory.create("console");
+            consoleLogger.log("Ứng dụng đã khởi động thành công.");
+
+            // 2. Tạo File Logger thông qua Factory
+            MessageLogger fileLogger = LoggerFactory.create("FILE"); // Thử viết hoa để test tính năng toLowerCase()
+            fileLogger.log("Đang ghi lại dữ liệu người dùng vào file.");
+
+            // 3. Tạo Cloud Logger thông qua Factory
+            MessageLogger cloudLogger = LoggerFactory.create("cloud");
+            cloudLogger.log("Đang đồng bộ lỗi hệ thống lên Cloud.");
+
+            // 4. Thử truyền một giá trị không hợp lệ để kiểm tra ngoại lệ (Exception)
+            System.out.println("\nĐang thử nghiệm truyền sai loại target...");
+            MessageLogger invalidLogger = LoggerFactory.create("database");
+            invalidLogger.log("Dòng này sẽ không bao giờ được in ra.");
+
+        } catch (IllegalArgumentException e) {
+            // Bắt lỗi khi người dùng nhập sai tham số
+            System.err.println("[LỖI]: " + e.getMessage());
+        }
+
+        System.out.println("=== KẾT THÚC DEMO ===");
+    }
+}
+```
+
+---
+
+### Giải thích code cho sinh viên:
+1. **Interface `MessageLogger`**: Đóng vai trò là bản thiết kế chung. Bất cứ logger nào được tạo ra sau này cũng phải có hàm `log()`. Giúp code tuân thủ nguyên lý **Liskov Substitution** trong SOLID.
+2. **Các class `ConsoleLogger`, `FileLogger`, `CloudLogger`**: Là các class cụ thể thực thi (implements) interface trên, mỗi class có một cách xử lý việc ghi log riêng biệt.
+3. **Class `LoggerFactory`**: Đây là trái tim của Factory Pattern. Nó giấu đi sự phức tạp của việc dùng từ khóa `new`. Nếu sau này chúng ta viết thêm `DatabaseLogger`, chúng ta chỉ cần sửa code bên trong `LoggerFactory` mà **không cần sửa** code ở các tầng gọi nó (Client code).
+4. **Xử lý ngoại lệ**: Yêu cầu kiểm tra `target` không hợp lệ và ném `IllegalArgumentException` đã được hiện thực hóa bên trong method `create()`, giúp chương trình báo lỗi rõ ràng, dễ dàng debug.

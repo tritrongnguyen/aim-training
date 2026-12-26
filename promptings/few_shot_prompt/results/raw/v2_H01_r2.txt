@@ -1,0 +1,135 @@
+Chào các em! Hôm nay chúng ta sẽ cùng nhau tìm hiểu về **Factory Design Pattern** thông qua một bài toán rất thực tế trong lập trình: **Tạo đối tượng kết nối cơ sở dữ liệu (Database Connection)**.
+
+### Factory Pattern là gì và tại sao chúng ta dùng nó?
+Factory Pattern là một mẫu thiết kế thuộc nhóm Creational (Khởi tạo). Thay vì dùng từ khóa `new` trực tiếp ở khắp nơi trong code (gây phụ thuộc chặt chẽ - tight coupling), chúng ta sẽ gom logic khởi tạo đối tượng vào một class duy nhất gọi là **Factory**. Điều này giúp code dễ bảo trì, dễ mở rộng khi có thêm loại kết nối mới.
+
+Dưới đây là toàn bộ mã nguồn Java minh họa cho bài toán này, được viết theo đúng chuẩn clean code, có Javadoc và comment giải thích chi tiết dành cho sinh viên.
+
+---
+
+### Mã nguồn Java
+
+```java
+/**
+ * Interface đại diện cho kết nối cơ sở dữ liệu.
+ * Tất cả các loại kết nối cụ thể đều phải tuân theo hợp đồng này.
+ */
+interface DatabaseConnection {
+    /**
+     * Thực hiện kết nối tới cơ sở dữ liệu.
+     * 
+     * @return Chuỗi mô tả trạng thái hoặc thông tin kết nối.
+     */
+    String connect();
+}
+
+/**
+ * Lớp cài đặt kết nối cho MySQL.
+ */
+class MySqlConnection implements DatabaseConnection {
+    @Override
+    public String connect() {
+        return "Đã kết nối thành công tới cơ sở dữ liệu MySQL!";
+    }
+}
+
+/**
+ * Lớp cài đặt kết nối cho PostgreSQL.
+ */
+class PostgresConnection implements DatabaseConnection {
+    @Override
+    public String connect() {
+        return "Đã kết nối thành công tới cơ sở dữ liệu PostgreSQL!";
+    }
+}
+
+/**
+ * Lớp cài đặt kết nối cho SQLite.
+ */
+class SqliteConnection implements DatabaseConnection {
+    @Override
+    public String connect() {
+        return "Đã kết nối thành công tới cơ sở dữ liệu SQLite!";
+    }
+}
+
+/**
+ * Factory class chịu trách nhiệm tạo ra các đối tượng DatabaseConnection
+ * dựa trên loại (type) được truyền vào.
+ */
+class DatabaseConnectionFactory {
+
+    /**
+     * Phương thức tĩnh (static method) để tạo đối tượng kết nối.
+     * Giúp client không cần phải dùng từ khóa 'new' trực tiếp.
+     * 
+     * @param type Loại cơ sở dữ liệu cần kết nối ("mysql", "postgres", "sqlite")
+     * @return Một đối tượng cụ thể implement interface DatabaseConnection
+     * @throws IllegalArgumentException nếu type không hợp lệ
+     */
+    public static DatabaseConnection createConnection(String type) {
+        // Kiểm tra xem type có bị null hay không để tránh lỗi NullPointerException
+        if (type == null || type.trim().isEmpty()) {
+            throw new IllegalArgumentException("Loại kết nối không được để trống!");
+        }
+
+        // Chuyển về chữ thường để không bị phân biệt hoa thường (case-insensitive)
+        String normalizedType = type.trim().toLowerCase();
+
+        // Sử dụng cấu trúc switch-case để quyết định tạo ra đối tượng nào
+        switch (normalizedType) {
+            case "mysql":
+                return new MySqlConnection();
+            case "postgres":
+                return new PostgresConnection();
+            case "sqlite":
+                return new SqliteConnection();
+            default:
+                // Nếu người dùng nhập sai loại, ném ra ngoại lệ với thông báo rõ ràng
+                throw new IllegalArgumentException("Loại cơ sở dữ liệu không được hỗ trợ: '" + type + "'");
+        }
+    }
+}
+
+/**
+ * Lớp Main để chạy thử nghiệm (Demo) cách sử dụng Factory Pattern.
+ */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== BẮT ĐẦU DEMO DATABASE FACTORY PATTERN ===");
+
+        try {
+            // 1. Tạo kết nối MySQL
+            DatabaseConnection mysqlConn = DatabaseConnectionFactory.createConnection("mysql");
+            System.out.println(mysqlConn.connect());
+
+            // 2. Tạo kết nối PostgreSQL
+            DatabaseConnection postgresConn = DatabaseConnectionFactory.createConnection("POSTGRES"); // Test chữ hoa
+            System.out.println(postgresConn.connect());
+
+            // 3. Tạo kết nối SQLite
+            DatabaseConnection sqliteConn = DatabaseConnectionFactory.createConnection("sqlite");
+            System.out.println(sqliteConn.connect());
+
+            // 4. Thử nhập một loại không tồn tại để kiểm tra ngoại lệ (Exception)
+            System.out.println("\nĐang thử tạo kết nối với loại không hợp lệ...");
+            DatabaseConnection invalidConn = DatabaseConnectionFactory.createConnection("oracle");
+            System.out.println(invalidConn.connect());
+
+        } catch (IllegalArgumentException e) {
+            // Bắt lỗi khi người dùng truyền vào type không hợp lệ
+            System.err.println("Lỗi cấu hình: " + e.getMessage());
+        }
+        
+        System.out.println("=== KẾT THÚC DEMO ===");
+    }
+}
+```
+
+---
+
+### Lời dặn dò từ giảng viên:
+1. **Tính đóng gói (Encapsulation):** Các class như `MySqlConnection`, `PostgresConnection` có thể được ẩn đi (đặt là package-private) nếu chúng ta không muốn client biết chi tiết tầng bên dưới, chỉ cần tương tác qua `DatabaseConnection` và `DatabaseConnectionFactory`.
+2. **Tính mở rộng (Open/Closed Principle):** Khi sếp yêu cầu thêm kết nối `OracleConnection`, chúng ta chỉ cần viết thêm class implement `DatabaseConnection` và bổ sung 1 dòng `case` trong `DatabaseConnectionFactory`. Code cũ hoàn toàn không bị sửa đổi!
+
+Các em hãy copy code này vào IDE (IntelliJ, Eclipse, hoặc VS Code) chạy thử và thay đổi các tham số để hiểu sâu hơn nhé. Có thắc mắc gì cứ đặt câu hỏi cho thầy!

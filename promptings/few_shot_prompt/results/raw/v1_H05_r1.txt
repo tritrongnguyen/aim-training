@@ -1,0 +1,151 @@
+Dưới đây là mã nguồn Java hoàn chỉnh áp dụng **Factory Pattern** cho bài toán tạo bộ ghi log (Logger). Code được viết theo hướng đơn giản, dễ đọc, có kèm Javadoc và comment giải thích chi tiết rất phù hợp cho sinh viên học lập trình.
+
+```java
+// ==========================================
+// 1. INTERFACE CHO BỘ GHI LOG
+// ==========================================
+
+/**
+ * Interface chung cho tất cả các loại bộ ghi log (Logger).
+ * Đảm bảo các logger cụ thể đều phải có phương thức log().
+ */
+interface MessageLogger {
+    /**
+     * Ghi lại một thông điệp log.
+     * 
+     * @param message Nội dung thông điệp cần ghi
+     */
+    void log(String message);
+}
+
+
+// ==========================================
+// 2. CÁC CLASS CỤ THỂ IMPLEMENT INTERFACE
+// ==========================================
+
+/**
+ * Logger ghi thông điệp ra màn hình console (Console).
+ */
+class ConsoleLogger implements MessageLogger {
+    @Override
+    public void log(String message) {
+        // In ra màn hình console với tiền tố [CONSOLE] để phân biệt
+        System.out.println("[CONSOLE LOG]: " + message);
+    }
+}
+
+/**
+ * Logger ghi thông điệp vào file (giả lập).
+ */
+class FileLogger implements MessageLogger {
+    @Override
+    public void log(String message) {
+        // Giả lập việc ghi log vào tập tin hệ thống
+        System.out.println("[FILE LOG]: Đang ghi vào tệp tin hệ thống... " + message);
+    }
+}
+
+/**
+ * Logger ghi thông điệp lên hệ thống đám mây (Cloud - giả lập).
+ */
+class CloudLogger implements MessageLogger {
+    @Override
+    public void log(String message) {
+        // Giả lập việc gửi log lên server đám mây
+        System.out.println("[CLOUD LOG]: Đang đẩy dữ liệu lên Cloud... " + message);
+    }
+}
+
+
+// ==========================================
+// 3. FACTORY CLASS ĐỂ TẠO OBJECT
+// ==========================================
+
+/**
+ * Factory class chịu trách nhiệm tạo ra các đối tượng Logger 
+ * dựa trên yêu cầu của người dùng mà không cần để lộ logic khởi tạo phức tạp.
+ */
+class LoggerFactory {
+
+    /**
+     * Phương thức tĩnh (static) tạo và trả về đúng loại logger dựa trên tham số đầu vào.
+     * 
+     * @param target Loại logger muốn tạo ("console", "file", hoặc "cloud")
+     * @return Đối tượng implements interface MessageLogger tương ứng
+     * @throws IllegalArgumentException Nếu target không hợp lệ
+     */
+    public static MessageLogger create(String target) {
+        // Kiểm tra xem đầu vào có bị null không để tránh lỗi NullPointerException
+        if (target == null) {
+            throw new IllegalArgumentException("Loại logger không được để trống (null)!");
+        }
+
+        // Chuyển về chữ thường để không bị phân biệt hoa thường (ví dụ: "Console" hay "CONSOLE")
+        String lowerCaseTarget = target.trim().toLowerCase();
+
+        // Sử dụng cấu trúc switch-case để quyết định tạo class nào
+        switch (lowerCaseTarget) {
+            case "console":
+                return new ConsoleLogger();
+            case "file":
+                return new FileLogger();
+            case "cloud":
+                return new CloudLogger();
+            default:
+                // Nếu nhập sai kiểu, ném ra ngoại lệ với thông báo rõ ràng
+                throw new IllegalArgumentException("Loại logger không hợp lệ: '" + target + 
+                    "'. Các loại được hỗ trợ: 'console', 'file', 'cloud'.");
+        }
+    }
+}
+
+
+// ==========================================
+// 4. CHƯƠNG TRÌNH CHÍNH (DEMO)
+// ==========================================
+
+public class LoggerDemo {
+    public static void main(String[] args) {
+        System.out.println("=== BẮT ĐẦU DEMO FACTORY PATTERN CHO LOGGER ===\n");
+
+        try {
+            // 1. Tạo Console Logger thông qua Factory
+            System.out.println("Đang tạo ConsoleLogger...");
+            MessageLogger consoleLogger = LoggerFactory.create("console");
+            consoleLogger.log("Ứng dụng khởi động thành công.");
+
+            System.out.println("----------------------------------------");
+
+            // 2. Tạo File Logger thông qua Factory
+            System.out.println("Đang tạo FileLogger...");
+            MessageLogger fileLogger = LoggerFactory.create("FILE"); // Thử nghiệm chữ hoa
+            fileLogger.log("Lưu vết lỗi kết nối cơ sở dữ liệu.");
+
+            System.out.println("----------------------------------------");
+
+            // 3. Tạo Cloud Logger thông qua Factory
+            System.out.println("Đang tạo CloudLogger...");
+            MessageLogger cloudLogger = LoggerFactory.create("cloud");
+            cloudLogger.log("Người dùng vừa đăng nhập hệ thống.");
+
+            System.out.println("----------------------------------------");
+
+            // 4. Thử nghiệm nhập sai loại để xem Factory xử lý ngoại lệ
+            System.out.println("Đang thử tạo loại không tồn tại ('sms')...");
+            MessageLogger unknownLogger = LoggerFactory.create("sms"); 
+
+        } catch (IllegalArgumentException e) {
+            // Bắt lỗi khi người dùng truyền vào type không hợp lệ
+            System.err.println("[LỖI]: " + e.getMessage());
+        }
+
+        System.out.println("\n=== KẾT THÚC DEMO ===");
+    }
+}
+```
+
+### Giải thích nhanh cho sinh viên:
+1. **Interface `MessageLogger`**: Đóng vai trò là "chuẩn mực chung". Bất kỳ loại logger nào được tạo ra cũng phải tuân theo chuẩn này (có hàm `log`).
+2. **Các class cụ thể (`ConsoleLogger`, `FileLogger`, `CloudLogger`)**: Là những người thực hiện công việc cụ thể.
+3. **`LoggerFactory`**: Giống như một "nhà máy". Main không cần biết cách khởi tạo `new FileLogger()` như thế nào, chỉ cần đưa yêu cầu dạng chuỗi (`"file"`), nhà máy sẽ tự động trả về đúng đối tượng cần thiết.
+4. **Xử lý lỗi**: Nếu sinh viên gõ nhầm chữ (`"sms"` chẳng hạn), Factory sẽ chặn lại và ném ra `IllegalArgumentException` rất rõ ràng giúp dễ dàng sửa lỗi.

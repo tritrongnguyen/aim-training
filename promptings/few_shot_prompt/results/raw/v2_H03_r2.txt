@@ -1,0 +1,150 @@
+Chào các em! Hôm nay chúng ta sẽ cùng nhau tìm hiểu về **Factory Design Pattern** thông qua một bài toán rất thực tế trong lập trình doanh nghiệp: Xây dựng hệ thống xuất báo cáo (Report Exporting System).
+
+### Factory Pattern là gì và tại sao chúng ta cần nó?
+> **Factory Pattern** thuộc nhóm Creational Pattern (Pattern khởi tạo). Nhiệm vụ của nó là che giấu logic khởi tạo đối tượng. Thay vì dùng từ khóa `new` trực tiếp ở khắp nơi trong code (gây khó khăn khi cần thay đổi hoặc mở rộng), chúng ta tập trung việc tạo đối tượng vào một class duy nhất gọi là **Factory**.
+
+Dưới đây là mã nguồn hoàn chỉnh, tuân thủ các tiêu chuẩn lập trình sạch (Clean Code), có đầy đủ Javadoc và xử lý ngoại lệ cẩn thận để các em học tập.
+
+---
+
+### Mã nguồn Java
+
+```java
+import java.util.Locale;
+
+/**
+ * Interface chung cho tất cả các loại báo cáo.
+ * Áp dụng tính đa hình (Polymorphism) trong OOP.
+ */
+interface Report {
+    /**
+     * Xuất nội dung báo cáo theo định dạng tương ứng.
+     * 
+     * @param content Nội dung cần đưa vào báo cáo
+     * @return Chuỗi biểu diễn kết quả sau khi xuất báo cáo
+     */
+    String export(String content);
+}
+
+/**
+ * Class cụ thể (Concrete Product) để xuất báo cáo định dạng PDF.
+ */
+class PdfReport implements Report {
+    @Override
+    public String export(String content) {
+        // Giả lập logic sinh file PDF
+        return "[PDF Report] Đang tạo tài liệu PDF với nội dung: " + content;
+    }
+}
+
+/**
+ * Class cụ thể (Concrete Product) để xuất báo cáo định dạng CSV.
+ */
+class CsvReport implements Report {
+    @Override
+    public String export(String content) {
+        // Giả lập logic sinh file CSV
+        return "[CSV Report] Đang định dạng dữ liệu dạng bảng (Comma-Separated): " + content;
+    }
+}
+
+/**
+ * Class cụ thể (Concrete Product) để xuất báo cáo định dạng JSON.
+ */
+class JsonReport implements Report {
+    @Override
+    public String export(String content) {
+        // Giả lập logic sinh cấu trúc JSON
+        return "[JSON Report] Đang chuyển đổi dữ liệu sang JSON: { \"data\": \"" + content + "\" }";
+    }
+}
+
+/**
+ * Factory class chịu trách nhiệm khởi tạo đối tượng Report dựa trên định dạng yêu cầu.
+ * Giúp client code không bị phụ thuộc vào các concrete class (PdfReport, CsvReport, ...).
+ */
+class ReportFactory {
+
+    /**
+     * Phương thức tạo đối tượng Report dựa vào chuỗi định dạng (format).
+     * 
+     * @param format Loại định dạng báo cáo (ví dụ: "pdf", "csv", "json")
+     * @return Đối tượng tương ứng implement interface Report
+     * @throws IllegalArgumentException nếu format không được hỗ trợ hoặc là null/rỗng
+     */
+    public static Report createReport(String format) {
+        // Kiểm tra đầu vào an toàn
+        if (format == null || format.trim().isEmpty()) {
+            throw new IllegalArgumentException("Định dạng báo cáo không được để trống!");
+        }
+
+        // Chuẩn hóa chuỗi về chữ thường để tránh lỗi do UPPERCASE/lowercase
+        String normalizedFormat = format.trim().toLowerCase(Locale.ROOT);
+
+        // Logic cốt lõi của Factory Pattern
+        switch (normalizedFormat) {
+            case "pdf":
+                return new PdfReport();
+            case "csv":
+                return new CsvReport();
+            case "json":
+                return new JsonReport();
+            default:
+                // Ném ngoại lệ khi type không hợp lệ theo đúng yêu cầu đề bài
+                throw new IllegalArgumentException("Định dạng báo cáo không hợp lệ hoặc chưa được hỗ trợ: '" + format + "'");
+        }
+    }
+}
+
+/**
+ * Class chạy thử nghiệm (Main / Client code).
+ */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== HỆ THỐNG XUẤT BÁO CÁO (FACTORY PATTERN DEMO) ===\n");
+
+        String sampleContent = "Doanh thu quý 3 năm 2023";
+
+        // 1. Tạo báo cáo PDF thành công
+        try {
+            Report pdfReport = ReportFactory.createReport("PDF");
+            System.out.println(pdfReport.export(sampleContent));
+        } catch (IllegalArgumentException e) {
+            System.err.println("Lỗi: " + e.getMessage());
+        }
+
+        // 2. Tạo báo cáo CSV thành công (thử chữ thường)
+        try {
+            Report csvReport = ReportFactory.createReport("csv");
+            System.out.println(csvReport.export(sampleContent));
+        } catch (IllegalArgumentException e) {
+            System.err.println("Lỗi: " + e.getMessage());
+        }
+
+        // 3. Tạo báo cáo JSON thành công
+        try {
+            Report jsonReport = ReportFactory.createReport("json");
+            System.out.println(jsonReport.export(sampleContent));
+        } catch (IllegalArgumentException e) {
+            System.err.println("Lỗi: " + e.getMessage());
+        }
+
+        // 4. Trường hợp truyền sai định dạng -> Sẽ bắt lỗi IllegalArgumentException
+        System.out.println("\n--- Kiểm tra xử lý ngoại lệ ---");
+        try {
+            Report unknownReport = ReportFactory.createReport("xml"); // XML chưa được hỗ trợ
+            System.out.println(unknownReport.export(sampleContent));
+        } catch (IllegalArgumentException e) {
+            System.out.println("Đã bắt ngoại lệ thành công: " + e.getMessage());
+        }
+    }
+}
+```
+
+---
+
+### Lời dặn dò từ giảng viên:
+1. **Tính đóng gói (Encapsulation):** Main code không hề biết đến sự tồn tại của `PdfReport`, `CsvReport` hay `JsonReport`. Nó chỉ biết đến `Report` interface và `ReportFactory`. Điều này cực kỳ quan trọng khi sau này chúng ta muốn thêm định dạng mới (ví dụ: `XmlReport`) thì **không cần sửa đổi** code ở Main.
+2. **Xử lý ngoại lệ:** Việc sử dụng `IllegalArgumentException` giúp chương trình thông báo lỗi rõ ràng ngay tại thời điểm gọi factory thay vì để lỗi `NullPointerException` xảy ra âm thầm ở các bước sau.
+
+Các em hãy copy code này vào IDE (Eclipse, IntelliJ) chạy thử và nghiệm thu nhé! Có thắc mắc gì cứ đặt câu hỏi cho thầy.

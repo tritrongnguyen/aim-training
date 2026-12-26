@@ -1,0 +1,133 @@
+Dưới đây là mã nguồn Java hoàn chỉnh áp dụng **Factory Pattern** để tạo các đối tượng động vật, được thiết kế trực quan, dễ hiểu và phù hợp cho sinh viên học lập trình.
+
+### Mã nguồn Java
+
+```java
+// ==========================================
+// 1. INTERFACE CHO ĐỘNG VẬT
+// ==========================================
+
+/**
+ * Interface chung cho tất cả các loài động vật.
+ * Mọi động vật cụ thể đều phải tuân theo hợp đồng này.
+ */
+interface Animal {
+    /**
+     * Hành vi phát ra tiếng kêu của động vật.
+     * 
+     * @return Chuỗi mô tả tiếng kêu.
+     */
+    String speak();
+}
+
+// ==========================================
+// 2. CÁC CLASS CỤ THỂ IMPLEMENT INTERFACE
+// ==========================================
+
+/**
+ * Đại diện cho loài Chó.
+ */
+class Dog implements Animal {
+    @Override
+    public String speak() {
+        return "Gâu gâu!";
+    }
+}
+
+/**
+ * Đại diện cho loài Mèo.
+ */
+class Cat implements Animal {
+    @Override
+    public String speak() {
+        return "Meo meo!";
+    }
+}
+
+/**
+ * Đại diện cho loài Chim.
+ */
+class Bird implements Animal {
+    @Override
+    public String speak() {
+        return "Chíp chíp!";
+    }
+}
+
+// ==========================================
+// 3. FACTORY CLASS ĐỂ TẠO ĐỐI TƯỢNG ĐỘNG VẬT
+// ==========================================
+
+/**
+ * AnimalFactory chịu trách nhiệm ẩn đi logic khởi tạo đối tượng.
+ * Giúp client code không cần dùng từ khóa 'new' trực tiếp.
+ */
+class AnimalFactory {
+
+    /**
+     * Phương thức tạo động vật dựa vào chuỗi truyền vào (không phân biệt hoa thường).
+     * 
+     * @param type Loại động vật cần tạo ("dog", "cat", "bird").
+     * @return Đối tượng tương ứng implement interface Animal.
+     * @throws IllegalArgumentException Nếu type không hợp lệ hoặc không được hỗ trợ.
+     */
+    public static Animal create(String type) {
+        // Kiểm tra nếu type bị null để tránh lỗi NullPointerException
+        if (type == null) {
+            throw new IllegalArgumentException("Loại động vật không được để trống (null)!");
+        }
+
+        // Chuyển về chữ thường để việc so sánh không bị phân biệt hoa/thường (Dog hay dog đều được)
+        switch (type.toLowerCase().trim()) {
+            case "dog":
+                return new Dog();
+            case "cat":
+                return new Cat();
+            case "bird":
+                return new Bird();
+            default:
+                // Ném ngoại lệ nếu truyền vào giá trị mà Factory không hiểu
+                throw new IllegalArgumentException("Loại động vật không hợp lệ: '" + type + "'. Các loại hỗ trợ: dog, cat, bird.");
+        }
+    }
+}
+
+// ==========================================
+// 4. CLASS CHẠY CHƯƠNG TRÌNH (DEMO)
+// ==========================================
+
+public class FactoryPatternDemo {
+    public static void main(String[] args) {
+        System.out.println("=== DEMO FACTORY PATTERN - ANIMAL FACTORY ===\n");
+
+        // Danh sách các loại muốn tạo thử
+        String[] animalTypes = {"dog", "CAT", "bird", "fish"};
+
+        for (String type : animalTypes) {
+            try {
+                System.out.println("Đang yêu cầu tạo: " + type);
+                
+                // Sử dụng Factory để tạo động vật mà không cần biết chi tiết class bên trong
+                Animal animal = AnimalFactory.create(type);
+                
+                // Sử dụng đối tượng
+                System.out.println("Tiếng kêu: " + animal.speak());
+                System.out.println("--------------------");
+                
+            } catch (IllegalArgumentException e) {
+                // Bắt lỗi khi người dùng nhập sai loại động vật
+                System.err.println("Lỗi: " + e.getMessage());
+                System.out.println("--------------------");
+            }
+        }
+    }
+}
+```
+
+---
+
+### Giải thích ngắn gọn dành cho sinh viên:
+
+1. **Interface (`Animal`)**: Định nghĩa chung một hành động là `speak()`. Các class con bắt buộc phải viết lại (implement) hành động này theo cách riêng của mình.
+2. **Các Class cụ thể (`Dog`, `Cat`, `Bird`)**: Mỗi class tự định nghĩa tiếng kêu của loài đó.
+3. **Factory (`AnimalFactory`)**: Thay vì ở chương trình chính (main) bạn phải nhớ và dùng `new Dog()`, `new Cat()`, bạn chỉ cần gọi `AnimalFactory.create("dog")`. Factory sẽ đứng ra quyết định xem nên khởi tạo class nào dựa vào chữ bạn truyền vào. Điều này giúp code gọn gàng và dễ bảo trì hơn khi sau này có thêm các loài động vật mới (ví dụ: `Duck`, `Tiger`,...).

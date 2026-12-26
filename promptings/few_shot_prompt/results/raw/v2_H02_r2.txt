@@ -1,0 +1,118 @@
+Chào các em! Hôm nay chúng ta sẽ cùng nhau tìm hiểu về **Factory Design Pattern** thông qua một bài toán rất gần gũi: Tạo các đối tượng động vật khác nhau dựa trên đầu vào của người dùng.
+
+### Factory Pattern là gì và tại sao chúng ta cần nó?
+Trong Lập trình Hướng đối tượng (OOP), thông thường chúng ta dùng từ khóa `new` để khởi tạo đối tượng. Tuy nhiên, nếu logic tạo đối tượng phức tạp hoặc thay đổi thường xuyên, việc rải rác từ khóa `new` khắp nơi sẽ làm code khó bảo trì. 
+
+**Factory Pattern** giúp gom nhóm toàn bộ logic khởi tạo đối tượng vào một nơi duy nhất (gọi là Factory). Code bên ngoài chỉ cần gọi Factory và cung cấp "loại" (type) muốn tạo, mà không cần bận tâm đến việc đối tượng đó được khởi tạo như thế nào.
+
+Dưới đây là cài đặt chi tiết bằng Java cho bài toán tạo động vật:
+
+```java
+/**
+ * Interface chung cho tất cả các loài động vật.
+ * Áp dụng tính đa hình (Polymorphism) trong OOP.
+ */
+interface Animal {
+    /**
+     * Tiếng kêu của động vật.
+     * @return Chuỗi biểu diễn tiếng kêu.
+     */
+    String speak();
+}
+
+/**
+ * Lớp đại diện cho loài Chó.
+ */
+class Dog implements Animal {
+    @Override
+    public String speak() {
+        return "Gâu gâu!";
+    }
+}
+
+/**
+ * Lớp đại diện cho loài Mèo.
+ */
+class Cat implements Animal {
+    @Override
+    public String speak() {
+        return "Meo meo!";
+    }
+}
+
+/**
+ * Lớp đại diện cho loài Chim.
+ */
+class Bird implements Animal {
+    @Override
+    public String speak() {
+        return "Chíp chíp!";
+    }
+}
+
+/**
+ * Factory class chịu trách nhiệm tạo ra các đối tượng Animal.
+ * Giúp ẩn đi logic khởi tạo phức tạp khỏi tầng client (Main).
+ */
+class AnimalFactory {
+
+    /**
+     * Phương thức tĩnh (static factory method) để tạo đối tượng động vật dựa vào type.
+     * 
+     * @ String type Loại động vật cần tạo ("dog", "cat", "bird").
+     * @return Đối tượng cụ thể implement interface Animal.
+     * @throws IllegalArgumentException nếu type không hợp lệ.
+     */
+    public static Animal createAnimal(String type) {
+        // Xử lý chuỗi an toàn bằng cách chuyển về chữ thường và cắt khoảng trắng thừa
+        if (type == null) {
+            throw new IllegalArgumentException("Loại động vật không được để trống!");
+        }
+
+        // Sử dụng cấu trúc switch-case (hỗ trợ từ Java 7+) để phân loại
+        switch (type.trim().toLowerCase()) {
+            case "dog":
+                return new Dog();
+            case "cat":
+                return new Cat();
+            case "bird":
+                return new Bird();
+            default:
+                // Ném ngoại lệ khi truyền tham số không hợp lệ theo yêu cầu
+                throw new IllegalArgumentException("Loại động vật không hợp lệ: '" + type + "'. Chỉ hỗ trợ: dog, cat, bird.");
+        }
+    }
+}
+
+/**
+ * Lớp Main dùng để chạy thử nghiệm (Demo) cách hoạt động của Factory.
+ */
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== CHƯƠNG TRÌNH DEMO ANIMAL FACTORY ===");
+
+        // Mảng các loại động vật chúng ta muốn tạo thử
+        String[] animalTypes = {"dog", "CAT", " bird ", "fish"};
+
+        for (String type : animalTypes) {
+            try {
+                System.out.print("Đang tạo động vật loại: '" + type + "' -> ");
+                
+                // Gọi Factory để tạo đối tượng mà không cần dùng từ khóa 'new' trực tiếp
+                Animal animal = AnimalFactory.createAnimal(type);
+                
+                // Sử dụng tính đa hình để gọi method speak()
+                System.n.println("Tiếng kêu: " + animal.speak());
+                
+            } catch (IllegalArgumentException e) {
+                // Bắt lỗi khi người dùng nhập sai loại động vật
+                System.out.println("LỖI: " + e.getMessage());
+            }
+        }
+    }
+}
+```
+
+### 💡 Lưu ý dành cho sinh viên:
+1. **Tính đóng gói (Encapsulation):** Các class `Dog`, `Cat`, `Bird` có thể được để ở package-private hoặc private nếu muốn ẩn chi tiết cài đặt, bên ngoài chỉ tương tác thông qua interface `Animal` và class `AnimalFactory`.
+2. **Khả năng mở rộng (Scalability):** Nếu sau này chúng ta muốn thêm loài `Fish`, ta chỉ cần tạo class `Fish` implements `Animal`, sau đó bổ sung thêm một `case "fish"` trong `AnimalFactory`. Code ở hàm `main` hoàn toàn không bị ảnh hưởng. Đó chính là sức mạnh của **Open/Closed Principle** trong SOLID!

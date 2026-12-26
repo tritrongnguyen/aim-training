@@ -1,0 +1,161 @@
+Dưới đây là toàn bộ mã nguồn Java áp dụng **Factory Pattern** cho bài toán quản lý chính sách giảm giá. Code được thiết kế trực quan, có giải thích chi tiết, rất phù hợp cho sinh viên bắt đầu học lập trình.
+
+```java
+/**
+ * Interface chung cho tất cả các loại chính sách giảm giá.
+ * Mọi loại giảm giá cụ thể đều phải tuân theo hợp đồng này.
+ */
+interface Discount {
+    /**
+     * Áp dụng chính sách giảm giá lên giá gốc.
+     * 
+     * @param price Giá gốc trước khi giảm
+     * @return Giá tiền sau khi đã áp dụng giảm giá
+     */
+    double apply(double price);
+}
+
+/**
+ * Giảm giá theo phần trăm (Ví dụ: giảm 10%, 20%,...).
+ */
+class PercentageDiscount implements Discount {
+    private double percentage; // Tỷ lệ phần trăm giảm (ví dụ: 10.0 nghĩa là 10%)
+
+    /**
+     * Khởi tạo mức giảm giá theo phần trăm.
+     * 
+     * @param percentage Phần trăm giảm giá (0 - 100)
+     */
+    public PercentageDiscount(double percentage) {
+        this.percentage = percentage;
+    }
+
+    @Override
+    public double apply(double price) {
+        // Công thức: Giá sau giảm = Giá gốc - (Giá gốc * phần trăm / 100)
+        return price - (price * percentage / 100);
+    }
+}
+
+/**
+ * Giảm giá một số tiền cố định (Ví dụ: giảm trực tiếp 50k, 100k,...).
+ */
+class FixedDiscount implements Discount {
+    private double discountAmount; // Số tiền được giảm cố định
+
+    /**
+     * Khởi tạo số tiền giảm cố định.
+     * 
+     * @param discountAmount Số tiền được trừ trực tiếp
+     */
+    public FixedDiscount(double discountAmount) {
+        this.discountAmount = discountAmount;
+    }
+
+    @Override
+    public double apply(double price) {
+        // Giá sau giảm trừ đi số tiền cố định, nhưng đảm bảo không nhỏ hơn 0
+        double finalPrice = price - discountAmount;
+        return finalPrice < 0 ? 0 : finalPrice;
+    }
+}
+
+/**
+ * Không áp dụng giảm giá (Giữ nguyên giá gốc).
+ */
+class NoDiscount implements Discount {
+    @Override
+    public double apply(double price) {
+        // Không thay đổi giá
+        return price;
+    }
+}
+
+/**
+ * Factory class chịu trách nhiệm tạo ra các đối tượng Discount 
+ * dựa trên loại (type) được truyền vào. Giúp ẩn đi logic khởi tạo phức tạp.
+ */
+class DiscountFactory {
+
+    /**
+     * Tạo và trả về đối tượng giảm giá tương ứng với loại yêu cầu.
+     * 
+     * @param type Loại giảm giá ("percentage", "fixed", "none")
+     * @return Đối tượng implements interface Discount
+     * @throws IllegalArgumentException Nếu type không hợp lệ
+     */
+    public static Discount create(String type) {
+        // Chuyển về chữ thường để tránh lỗi do người dùng nhập hoa/thường lẫn lộn
+        if (type == null) {
+            throw new IllegalArgumentException("Loại giảm giá không được để trống!");
+        }
+
+        switch (type.toLowerCase()) {
+            case "percentage":
+                // Ở đây mặc định giảm 15% cho ví dụ
+                return new PercentageDiscount(15.0); 
+                
+            case "fixed":
+                // Ở đây mặc định giảm 50.000đ cho ví dụ
+                return new FixedDiscount(50.0); 
+                
+            case "none":
+                return new NoDiscount();
+                
+            default:
+                // Báo lỗi nếu nhập sai loại
+                throw new IllegalArgumentException("Loại giảm giá không hợp lệ: '" + type + "'. Các loại hợp lệ là: percentage, fixed, none.");
+        }
+    }
+}
+
+/**
+ * Class Main để chạy thử nghiệm (Demo) cách sử dụng Factory Pattern.
+ */
+public class DiscountDemo {
+    public static void main(String[] args) {
+        double originalPrice = 200.0; // Giá gốc của sản phẩm
+        System.out.println("Giá gốc của sản phẩm: " + originalPrice + " VNĐ\n");
+
+        // 1. Dùng Factory tạo giảm giá theo phần trăm
+        try {
+            Discount percentageDiscount = DiscountFactory.create("percentage");
+            double finalPrice1 = percentageDiscount.apply(originalPrice);
+            System.out.println("-> Áp dụng 'percentage' (Giảm 15%): " + finalPrice1 + " VNĐ");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        // 2. Dùng Factory tạo giảm giá số tiền cố định
+        try {
+            Discount fixedDiscount = DiscountFactory.create("FIXED"); // Viết hoa vẫn chạy đúng nhờ toLowerCase()
+            double finalPrice2 = fixedDiscount.apply(originalPrice);
+            System.out.println("-> Áp dụng 'FIXED' (Giảm 50.0): " + finalPrice2 + " VNĐ");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        // 3. Dùng Factory tạo loại không giảm giá
+        try {
+            Discount noDiscount = DiscountFactory.create("none");
+            double finalPrice3 = noDiscount.apply(originalPrice);
+            System.out.println("-> Áp dụng 'none' (Không giảm): " + finalPrice3 + " VNĐ");
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        // 4. Test trường hợp nhập sai loại để xem Factory bắn ra Exception
+        try {
+            System.out.println("\nĐang thử nhập loại sai...");
+            Discount invalidDiscount = DiscountFactory.create("super_sale");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Bắt được lỗi thành công: " + e.getMessage());
+        }
+    }
+}
+```
+
+### Giải thích ngắn gọn cho sinh viên:
+1. **`Discount` (Interface):** Định nghĩa một quy chuẩn chung (`apply`) mà mọi loại giảm giá phải tuân theo.
+2. **Các class cụ thể (`PercentageDiscount`, `FixedDiscount`, `NoDiscount`):** Triển khai cách tính toán tiền giảm giá riêng biệt cho từng trường hợp.
+3. **`DiscountFactory` (Factory):** Là nơi tập trung logic khởi tạo đối tượng. Khi bên ngoài cần giảm giá, chỉ cần gọi `DiscountFactory.create("loại")` mà không cần biết bên trong các class giảm giá được cấu hình chi tiết như thế nào. Giúp code dễ bảo trì và mở rộng sau này.

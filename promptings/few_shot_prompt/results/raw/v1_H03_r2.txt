@@ -1,0 +1,126 @@
+Dưới đây là mã nguồn Java hoàn chỉnh áp dụng **Factory Pattern** cho bài toán xuất báo cáo. Code được thiết kế đơn giản, có chú thích chi tiết từng phần để sinh viên dễ dàng học tập và nắm bắt bản chất của mẫu thiết kế này.
+
+### Mã nguồn Java
+
+```java
+/**
+ * Bước 1: Định nghĩa Interface chung cho tất cả các loại báo cáo.
+ * Mọi class cụ thể (PDF, CSV, JSON) đều phải tuân theo interface này.
+ */
+interface Report {
+    /**
+     * Xuất nội dung báo cáo sang định dạng tương ứng.
+     * 
+     * @param content Nội dung cần đưa vào báo cáo
+     * @return Chuỗi biểu diễn kết quả sau khi xuất báo cáo
+     */
+    String export(String content);
+}
+
+
+/**
+ * Bước 2: Tạo các class cụ thể implement interface Report.
+ */
+
+// Class xuất báo cáo định dạng PDF
+class PdfReport implements Report {
+    @Override
+    public String export(String content) {
+        // Giả lập logic xuất file PDF
+        return "[PDF Report] " + content;
+    }
+}
+
+// Class xuất báo cáo định dạng CSV
+class CsvReport implements Report {
+    @Override
+    public String export(String content) {
+        // Giả lập logic xuất file CSV
+        return "[CSV Report] " + content;
+    }
+}
+
+// Class xuất báo cáo định dạng JSON
+class JsonReport implements Report {
+    @Override
+    public String export(String content) {
+        // Giả lập logic xuất file JSON
+        return "[JSON Report] " + content;
+    }
+}
+
+
+/**
+ * Bước 3: Tạo Factory Class chịu trách nhiệm khởi tạo đối tượng.
+ * Giúp client code không cần dùng từ khóa 'new' trực tiếp.
+ */
+class ReportFactory {
+    
+    /**
+     * Phương thức tạo ra đối tượng báo cáo dựa vào định dạng được truyền vào.
+     * 
+     * @param format Loại định dạng báo cáo ("pdf", "csv", "json")
+     * @return Đối tượng báo cáo tương ứng (implement interface Report)
+     * @throws IllegalArgumentException Nếu định dạng không được hỗ trợ
+     */
+    public static Report createReport(String format) {
+        // Kiểm tra nếu format là null để tránh lỗi NullPointerException
+        if (format == null) {
+            throw new IllegalArgumentException("Định dạng báo cáo không được để trống!");
+        }
+
+        // Chuyển về chữ thường để không bị phân biệt chữ hoa/chữ thường (ví dụ: "PDF" hay "pdf" đều được)
+        switch (format.toLowerCase()) {
+            case "pdf":
+                return new PdfReport();
+            case "csv":
+                return new CsvReport();
+            case "json":
+                return new JsonReport();
+            default:
+                // Ném ngoại lệ nếu người dùng nhập sai định dạng
+                throw new IllegalArgumentException("Định dạng báo cáo không hợp lệ: " + format);
+        }
+    }
+}
+
+
+/**
+ * Bước 4: Class Demo chương trình chính (Main)
+ */
+public class Main {
+    public static void main(String[] args) {
+        String contentData = "Danh sách điểm sinh viên năm học 2023-2024";
+
+        System.out.println("=== DEMO FACTORY PATTERN - XUẤT BÁO CÁO ===\n");
+
+        // 1. Tạo báo cáo PDF thông qua Factory
+        Report pdfReport = ReportFactory.createReport("pdf");
+        System.out.println(pdfReport.export(contentData));
+
+        // 2. Tạo báo cáo CSV thông qua Factory
+        Report csvReport = ReportFactory.createReport("CSV"); // Thử nghiệm chữ hoa
+        System.out.println(csvReport.export(contentData));
+
+        // 3. Tạo báo cáo JSON thông qua Factory
+        Report jsonReport = ReportFactory.createReport("json");
+        System.out.println(jsonReport.export(contentData));
+
+        // 4. Thử nghiệm nhập sai định dạng để xem Factory bắt lỗi (Exception)
+        try {
+            Report invalidReport = ReportFactory.createReport("xml");
+            System.out.println(invalidReport.export(contentData));
+        } catch (IllegalArgumentException e) {
+            System.out.println("\n[Lỗi bắt được]: " + e.getMessage());
+        }
+    }
+}
+```
+
+---
+
+### Giải thích ngắn gọn cho sinh viên:
+1. **`Report` (Interface):** Đóng vai trò là bản thiết kế chung. Nó quy định rằng mọi loại báo cáo đều phải có hành động `export()`.
+2. **`PdfReport`, `CsvReport`, `JsonReport` (Concrete Classes):** Là các class thực tế thực hiện việc xuất báo cáo theo từng định dạng riêng biệt.
+3. **`ReportFactory` (Factory Class):** Chứa hàm `createReport()`. Thay vì để người viết code phải nhớ và dùng `new PdfReport()`, `new CsvReport()`,... họ chỉ cần đưa chuỗi yêu cầu (ví dụ: `"pdf"`) vào Factory, Factory sẽ lo phần khởi tạo đối tượng thích hợp.
+4. **Lợi ích:** Khi sau này hệ thống muốn thêm báo cáo mới (ví dụ: `WordReport`), chúng ta chỉ cần tạo class `WordReport implements Report` và thêm một `case "word"` vào Factory mà **không cần sửa đổi** code cũ ở phần `Main`.
