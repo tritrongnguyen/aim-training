@@ -1,6 +1,7 @@
 ---
 name: java-code-review
 description: Review Java source code (.java files, classes, services, controllers, repositories, utilities, or pull request diffs in Java) for bugs, security issues, resource leaks, concurrency problems, exception-handling mistakes, and maintainability concerns, then report prioritized findings with concrete fixes. Use this whenever the user asks to review, audit, check, critique, or give feedback on Java code, including short snippets pasted into the chat. Also use it for questions such as "is this thread-safe?", "does this leak connections?", "is this safe?", or "what's wrong with this Java method?", even when they don't say the word "review" or mention code quality. Do not use it for writing new Java code, explaining Java concepts, or reviewing other languages.
+allowed-tools: Read Grep Glob
 ---
 
 # Java Code Review
@@ -131,3 +132,15 @@ public User findUser(String name) throws Exception {
   ```
 
 The same snippet also shows a **resource leak** (`Connection`, `Statement`, `ResultSet` never closed) and a **broad `throws Exception`** that hides the real error type. Report each as its own finding.
+
+## Permissions
+
+The skill pre-approves only read-only tools. It needs no shell commands because it reviews code the user provides.
+
+| Permission | Why it is needed |
+|---|---|
+| `Read` | Reads the `.java` file, or the files a pull request diff refers to, to check context before judging a line. |
+| `Grep` | Finds where a method, field, or class is used, so a finding does not rely on guesswork about callers. |
+| `Glob` | Finds related `.java` files, such as the repository or service that a class depends on. |
+
+Not granted: editing or writing files, or any shell command. The grant lasts only for the turn that invokes this skill.

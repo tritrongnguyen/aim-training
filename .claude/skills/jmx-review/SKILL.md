@@ -1,6 +1,7 @@
 ---
 name: jmx-review
 description: Review an Apache JMeter test plan (.jmx file, which is XML) for load-testing mistakes. Use this when the user attaches, names, or pastes a .jmx file or JMeter XML, or asks to review, audit, check, or fix a JMeter test plan or script, even with short requests like "jmx này ổn không", "check test plan này giúp mình", or "review file jmeter". It checks thread groups and ramp-up, loops that never end, missing timers (think time), missing response assertions, hardcoded hosts and passwords, and listeners left on during runs. Do NOT use it for general questions about load testing or performance testing (for example "load testing là gì", "khác gì stress test", "nên đo gì"), for comparing tools such as JMeter, k6 or Gatling, for explaining how JMeter works, or for writing a new test plan from scratch. Answer those questions directly without this skill.
+allowed-tools: Bash(python3 .claude/skills/jmx-review/scripts/check_jmx.py:*) Read
 ---
 
 # JMX Review
@@ -28,6 +29,17 @@ Review a JMeter `.jmx` file for mistakes that make a load test misleading: wrong
    - Use the severity tags from the script: `[Major]` for results that can be wrong or unsafe to share, `[Minor]` for realism or cost problems.
    - Close with "Open questions" for anything that depends on information outside the file, such as the expected peak load.
    - If the script reports no findings and your reading finds none, say so plainly.
+
+## Permissions
+
+The skill pre-approves only the commands below. Anything else still asks for permission.
+
+| Permission | Why it is needed |
+|---|---|
+| `Bash(python3 .claude/skills/jmx-review/scripts/check_jmx.py:*)` | Step 2. Runs the structural check. The script only parses the XML and prints results, with no network access and no writes. The wildcard covers the path to the user's `.jmx` file. |
+| `Read` | Step 3 and 4. Reads the `.jmx` file to check context the script cannot see. |
+
+Not granted: editing or writing files, running JMeter, or any other shell command. The grant lasts only for the turn that invokes this skill.
 
 ## Limits
 
