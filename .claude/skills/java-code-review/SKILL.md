@@ -1,6 +1,6 @@
 ---
 name: java-code-review
-description: Review Java source code (.java files, classes, services, controllers, repositories, utilities, or pull request diffs in Java) for bugs, security issues, resource leaks, concurrency problems, exception-handling mistakes, and maintainability concerns, then report prioritized findings with concrete fixes. Use this whenever the user asks to review, audit, check, critique, or give feedback on Java code, or asks "is this Java code correct/safe/good", even if they don't say the word "review" or mention code quality explicitly.
+description: Review Java source code (.java files, classes, services, controllers, repositories, utilities, or pull request diffs in Java) for bugs, security issues, resource leaks, concurrency problems, exception-handling mistakes, and maintainability concerns, then report prioritized findings with concrete fixes. Use this whenever the user asks to review, audit, check, critique, or give feedback on Java code, including short snippets pasted into the chat. Also use it for questions such as "is this thread-safe?", "does this leak connections?", "is this safe?", or "what's wrong with this Java method?", even when they don't say the word "review" or mention code quality. Do not use it for writing new Java code, explaining Java concepts, or reviewing other languages.
 ---
 
 # Java Code Review
@@ -78,7 +78,7 @@ Do not report formatting, brace style, or import order unless the user asks; tho
 
 Start with a one-paragraph summary: what the code does, and the overall risk level.
 
-Then list findings grouped by severity, highest first. Use this structure for each finding:
+Then list the findings, highest severity first. Each finding is its own `### [Severity] Short title` heading. Do not add group headings such as `## Critical` or `## Major`, because the severity label belongs only in each finding's heading. Use this structure for each finding:
 
 ```
 ### [Severity] Short title
@@ -95,7 +95,7 @@ End with:
 - **What looks good:** one to three genuine strengths, if any exist. Skip this if there are none.
 - **Open questions:** anything you could not verify without more context.
 
-If the code has no real problems, say so plainly and do not invent findings.
+If the code has no real problems, say so in one sentence (for example, "Không phát hiện lỗi nghiêm trọng hay lỗi cần sửa."), write no `### [Severity]` headings, and do not invent findings. Mention a real Minor or Nit only if it is clearly worth the author's time. Correct code that uses an idiom the reader may not expect, such as `==` on an enum or `try-with-resources`, is not a finding.
 
 ## Example
 

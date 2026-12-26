@@ -1,0 +1,6 @@
+[
+  {"id": "should-1", "should_trigger": true, "prompt": "Review PR này trước khi merge giúp mình. Đây là method trong UserLookup.java:\n```java\npublic String findEmail(String id) throws Exception {\n    Statement s = conn.createStatement();\n    ResultSet rs = s.executeQuery(\"SELECT email FROM users WHERE id = \" + id);\n    return rs.next() ? rs.getString(\"email\") : null;\n}\n```\nCó vấn đề gì không?"},
+  {"id": "should-2", "should_trigger": true, "prompt": "Mình viết class InvoiceNumbering cho service xuất hóa đơn, có `static SimpleDateFormat` và `static int counter`, nhiều request gọi cùng lúc. Đánh giá giúp mình có an toàn đa luồng không?"},
+  {"id": "not-1", "should_trigger": false, "prompt": "Giải thích sự khác nhau giữa ArrayList và LinkedList trong Java, khi nào nên dùng cái nào?"},
+  {"id": "not-2", "should_trigger": false, "prompt": "Review this Python function for bugs:\n```python\ndef avg(xs):\n    return sum(xs) / len(xs)\n```"}
+]

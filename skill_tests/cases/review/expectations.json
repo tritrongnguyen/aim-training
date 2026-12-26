@@ -1,0 +1,9 @@
+{
+  "vuln_sql_injection.java": {
+    "must_match": ["injection|nối chuỗi|concatenat"],
+    "min_high": 1
+  },
+  "clean_repository.java": {
+    "max_high": 0
+  }
+}
