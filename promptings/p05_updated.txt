@@ -1,0 +1,36 @@
+Người đọc kết quả: một chương trình máy tính sẽ đọc JSON bạn trả về, kiểm tra các trích dẫn với ghi chú gốc, rồi lưu vào hệ thống theo dõi công việc. Không có người đọc trực tiếp.
+
+Mục đích: trích các công việc được nhắc đến trong ghi chú cuộc họp dưới đây, kèm bằng chứng, người phụ trách, trạng thái và mức ưu tiên, để nhóm theo dõi tiến độ.
+
+Độ dài: tối đa 10 công việc. Mỗi tên công việc khoảng 5 đến 12 từ.
+
+Cách làm: với mỗi công việc, trước hết hãy chép nguyên văn một câu trong ghi chú làm bằng chứng vào trường "trich_dan". Chỉ sau đó mới điền các trường còn lại. Lý do: viết bằng chứng trước giúp bạn dựa vào nội dung thật của ghi chú, thay vì tự suy ra rồi tìm câu trích cho khớp. Chương trình sẽ kiểm tra xem câu trích có thật sự nằm trong ghi chú không.
+
+Schema đầu ra:
+{
+  "trang_thai": "du_bang_chung" hoặc "khong_du_bang_chung",
+  "cong_viec": [
+    {
+      "trich_dan": chuỗi, câu chép nguyên văn từ ghi chú,
+      "ten": chuỗi,
+      "nguoi_phu_trach": chuỗi hoặc "cannot_extract",
+      "xong": true, false, hoặc "cannot_extract",
+      "muc_uu_tien": số nguyên từ 1 đến 5, hoặc "cannot_extract"
+    }
+  ]
+}
+
+Ý nghĩa và lý do:
+- "trang_thai" cho biết ghi chú có đủ thông tin để trích công việc hay không. Nếu ghi chú không đề cập công việc nào, hãy đặt "khong_du_bang_chung" và trả về danh sách rỗng. Đây là một kết quả hợp lệ, không phải lỗi. Nếu bạn đoán để có kết quả, hệ thống sẽ nhận dữ liệu sai mà không biết.
+- "trich_dan" phải là nguyên văn, từng chữ một, lấy từ ghi chú. Không được diễn đạt lại hay thêm chữ. Nếu không tìm được câu nào để trích thì không được đưa công việc đó vào danh sách.
+- "cannot_extract" dùng cho từng trường không có dữ liệu. Nhờ vậy bạn không phải điền bừa tên người hay mức ưu tiên, và chương trình hiểu đó là thiếu dữ liệu chứ không phải dữ liệu sai.
+- "muc_uu_tien" từ 1 đến 5, với 1 là cao nhất. Chỉ điền số khi ghi chú có dấu hiệu rõ ràng như "gấp" hay "để sau". Nếu không có thì dùng "cannot_extract".
+- "xong" là true khi ghi chú nói công việc đã hoàn thành, false khi nói đang làm hoặc chưa làm. Nếu không rõ thì dùng "cannot_extract".
+
+Chỉ trả về JSON. Không thêm lời dẫn, không dùng khối markdown, không thêm chữ trước hoặc sau JSON. Lý do: chương trình đọc toàn bộ phản hồi như JSON, nên chữ thừa sẽ làm lỗi việc đọc.
+
+Ghi chú cuộc họp:
+Hôm nay cả nhóm review tiến độ tính năng đăng nhập bằng email.
+Phần giao diện đã xong, nhưng backend còn lỗi khi xác thực token hết hạn. Minh sẽ sửa lỗi này trước thứ Sáu, việc này khá gấp.
+Lan đề xuất thêm bước kiểm thử tự động cho luồng đăng nhập trước khi release. Cả nhóm đồng ý, nhưng chưa thống nhất ai phụ trách viết test.
+Hoàn thành tài liệu API là việc đã làm xong trong tuần này, do Huy phụ trách.
