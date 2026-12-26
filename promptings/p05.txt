@@ -1,0 +1,34 @@
+Người đọc kết quả: một chương trình máy tính sẽ đọc JSON bạn trả về và lưu vào hệ thống theo dõi công việc. Không có người đọc trực tiếp.
+
+Mục đích: trích các công việc được nhắc đến trong ghi chú cuộc họp dưới đây, kèm người phụ trách, trạng thái và mức ưu tiên, để nhóm theo dõi tiến độ.
+
+Độ dài: tối đa 10 công việc. Mỗi tên công việc khoảng 5 đến 12 từ, để hiển thị gọn trong bảng theo dõi.
+
+Schema đầu ra:
+{
+  "cong_viec": [
+    {
+      "ten": chuỗi,
+      "nguoi_phu_trach": chuỗi hoặc "cannot_extract",
+      "xong": true, false, hoặc "cannot_extract",
+      "muc_uu_tien": số nguyên từ 1 đến 5, hoặc "cannot_extract"
+    }
+  ]
+}
+
+Ý nghĩa và lý do:
+- Các khóa cố định giúp chương trình đọc kết quả mà không phải đoán cấu trúc.
+- "cannot_extract" là giá trị dùng khi ghi chú không cung cấp thông tin cho trường đó. Nhờ có giá trị này, bạn không phải điền bừa một tên hay một mức ưu tiên. Chương trình sẽ hiểu đây là dữ liệu còn thiếu, không phải dữ liệu sai.
+- "muc_uu_tien" từ 1 đến 5, với 1 là cao nhất. Chỉ điền số khi ghi chú nói rõ mức ưu tiên, ví dụ "gấp", "ưu tiên cao", "để sau". Nếu không có dấu hiệu rõ ràng thì dùng "cannot_extract".
+- "xong" là true khi ghi chú nói công việc đã hoàn thành, false khi nói đang làm hoặc chưa làm. Nếu không rõ thì dùng "cannot_extract".
+- Chỉ dùng thông tin có trong ghi chú, để người dùng tin rằng mọi công việc đều có căn cứ.
+
+Khi ghi chú không có công việc nào, trả về {"cong_viec": []}.
+
+Chỉ trả về JSON. Không thêm lời dẫn, không dùng khối markdown, không thêm chữ trước hoặc sau JSON. Lý do: chương trình đọc toàn bộ phản hồi như JSON, nên chữ thừa sẽ làm lỗi việc đọc.
+
+Ghi chú cuộc họp:
+Hôm nay cả nhóm review tiến độ tính năng đăng nhập bằng email.
+Phần giao diện đã xong, nhưng backend còn lỗi khi xác thực token hết hạn. Minh sẽ sửa lỗi này trước thứ Sáu, việc này khá gấp.
+Lan đề xuất thêm bước kiểm thử tự động cho luồng đăng nhập trước khi release. Cả nhóm đồng ý, nhưng chưa thống nhất ai phụ trách viết test.
+Hoàn thành tài liệu API là việc đã làm xong trong tuần này, do Huy phụ trách.
