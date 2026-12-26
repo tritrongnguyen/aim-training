@@ -1,0 +1,25 @@
+Nhiệm vụ: trích xuất danh sách công việc từ ghi chú cuộc họp dưới đây và trả về dưới dạng JSON theo đúng schema bên dưới.
+
+Schema bắt buộc:
+{
+  "cong_viec": [
+    {
+      "ten": string, bắt buộc, tên công việc ngắn gọn,
+      "nguoi_phu_trach": string hoặc null, bắt buộc có khóa này, null nếu ghi chú không nêu rõ người phụ trách,
+      "xong": boolean, bắt buộc, true nếu công việc đã hoàn thành, false nếu chưa
+    }
+  ]
+}
+
+Quy tắc:
+- Chỉ dùng thông tin có trong ghi chú. Không thêm công việc hay người phụ trách không được nhắc đến.
+- Mỗi mục trong "cong_viec" phải có đủ 3 khóa: "ten", "nguoi_phu_trach", "xong". Không thêm khóa nào khác.
+- Kiểu dữ liệu phải đúng: "ten" là chuỗi, "nguoi_phu_trach" là chuỗi hoặc null, "xong" là true hoặc false (không dùng chuỗi "true"/"false").
+- Nếu ghi chú không có công việc nào, trả về {"cong_viec": []}.
+- Chỉ trả về JSON hợp lệ. Không viết lời dẫn, không dùng khối markdown ```, không có chữ nào trước hoặc sau JSON.
+
+Ghi chú cuộc họp (phần dữ liệu):
+Hôm nay cả nhóm review tiến độ tính năng đăng nhập bằng email.
+Phần giao diện đã xong, nhưng backend còn lỗi khi xác thực token hết hạn. Minh sẽ sửa lỗi này trước thứ Sáu.
+Lan đề xuất thêm bước kiểm thử tự động cho luồng đăng nhập trước khi release. Cả nhóm đồng ý, nhưng chưa thống nhất ai phụ trách viết test.
+Hoàn thành tài liệu API là việc đã làm xong trong tuần này, do Huy phụ trách.
