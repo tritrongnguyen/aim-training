@@ -2,6 +2,10 @@
 name: mock-server-test
 description: Run the unit tests for the Express mock server in mock_server/ (the project's mock API with /health and /api/items routes). Use this whenever the user asks to run, check, or verify the mock server tests, unit tests for mock_server, or whether the mock server works, even if they only say "chạy test server" or "test mock server". The skill first checks that mock_server/.env defines PORT, and rejects the run if it does not.
 allowed-tools: Bash(.claude/skills/mock-server-test/scripts/check-env.sh) Bash(npm --prefix mock_server install) Bash(npm --prefix mock_server test) Read
+metadata:
+  owner: "tritrongnguyen"
+  version: "1.1.0"
+  sunset: "2027-06-30"
 ---
 
 # Mock Server Test

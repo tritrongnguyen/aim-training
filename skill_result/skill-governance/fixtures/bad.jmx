@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0">
+  <hashTree>
+    <TestPlan testclass="TestPlan" testname="Shop load">
+      <stringProp name="TestPlan.comments"></stringProp>
+    </TestPlan>
+    <hashTree>
+      <ThreadGroup testclass="ThreadGroup" testname="Checkout users">
+        <stringProp name="ThreadGroup.num_threads">200</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">0</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController">
+          <stringProp name="LoopController.loops">-1</stringProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <HTTPSamplerProxy testclass="HTTPSamplerProxy" testname="Login">
+          <stringProp name="HTTPSampler.domain">shop.example.com</stringProp>
+          <stringProp name="HTTPSampler.path">/login</stringProp>
+          <stringProp name="Argument.value">admin123</stringProp>
+          <stringProp name="password">Pr0dPass!</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree/>
+        <ResultCollector testclass="ResultCollector" testname="View Results Tree"/>
+        <hashTree/>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

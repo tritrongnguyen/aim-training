@@ -2,6 +2,10 @@
 name: java-code-review
 description: Review Java source code (.java files, classes, services, controllers, repositories, utilities, or pull request diffs in Java) for bugs, security issues, resource leaks, concurrency problems, exception-handling mistakes, and maintainability concerns, then report prioritized findings with concrete fixes. Use this whenever the user asks to review, audit, check, critique, or give feedback on Java code, including short snippets pasted into the chat. Also use it for questions such as "is this thread-safe?", "does this leak connections?", "is this safe?", or "what's wrong with this Java method?", even when they don't say the word "review" or mention code quality. Do not use it for writing new Java code, explaining Java concepts, or reviewing other languages.
 allowed-tools: Read Grep Glob
+metadata:
+  owner: "tritrongnguyen"
+  version: "1.1.0"
+  sunset: "2027-06-30"
 ---
 
 # Java Code Review

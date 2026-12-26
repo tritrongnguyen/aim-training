@@ -2,6 +2,10 @@
 name: generate-api-tests
 description: Generate and run node:test unit tests for an Express or Node.js HTTP API, covering routes, status codes, input validation, error paths and edge values, then fix the tests until they pass for the right reasons. Use this when the user asks to write, generate, add, or expand test cases or unit tests for an endpoint, route, or Express file, or asks for edge-case or negative tests for an API, even if they only say "viết test cho API này". Do NOT use it to review existing tests, to only run the existing suite (use mock-server-test), or for Java or JMeter tests.
 allowed-tools: Read Grep Glob Write Edit Bash(npm --prefix mock_server test)
+metadata:
+  owner: "tritrongnguyen"
+  version: "1.0.0"
+  sunset: "2027-06-30"
 ---
 
 # Generate API Tests

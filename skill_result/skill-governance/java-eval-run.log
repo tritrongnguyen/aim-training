@@ -1,0 +1,18 @@
+== Trigger ==
+  should-1 run 1: should=True fired=False -> WRONG
+  should-2 run 1: should=True fired=False -> WRONG
+  not-1 run 1: should=False fired=False -> OK
+  not-2 run 1: should=False fired=False -> OK
+== Review: baseline vs with_skill ==
+  vuln_sql_injection.java | baseline | run 1: PASS
+  vuln_sql_injection.java | with_skill | run 1: FAIL (skill used)
+  clean_repository.java | baseline | run 1: PASS
+  clean_repository.java | with_skill | run 1: PASS (skill used)
+
+== Summary ==
+Trigger: 2/4 correct
+  wrong: should-1 run 1 (should=True, fired=False)
+  wrong: should-2 run 1 (should=True, fired=False)
+Review baseline: 2/2 passed
+Review with_skill: 1/2 passed
+Saved: /Users/tringuyen/dev/ai-learning/claude_hehe/aim-training/skill_tests/results/last_run_20261226-205740.json
