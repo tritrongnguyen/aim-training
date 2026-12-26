@@ -1,0 +1,1 @@
+Hãy giải thích ngắn gọn khái niệm "vòng lặp sự kiện" (event loop) trong JavaScript, kèm một ví dụ đơn giản.

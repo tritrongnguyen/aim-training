@@ -1,0 +1,18 @@
+<prompt>
+  <instructions>
+    Viết cho tôi đoạn code java áp dụng factory pattern trong OOP để tạo 1 class tạo phương tiện di chuyển.
+  </instructions>
+
+  <context>
+    đây là code để sinh viên có thể học lập trình.
+  </context>
+
+  <data>
+    Hiện chỉ cho tạo Xe ô tô (Car), xe máy (motobike), máy bay (plane)
+  </data>
+
+  <output_contract>
+    Code viết phải clean,
+    có comment giải thích chỗ khó hiểu và có function comment
+  </output_contract>
+</prompt>
