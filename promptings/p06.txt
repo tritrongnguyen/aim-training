@@ -1,0 +1,31 @@
+Người đọc kết quả: một chương trình máy tính sẽ đọc phần trong thẻ <answer>, kiểm tra trích dẫn với nội dung gốc, rồi chuyển yêu cầu đến đúng bộ phận xử lý. Phần trong thẻ <thinking> do người kiểm toán đọc khi cần xem lại lý do một quyết định.
+
+Mục đích: phân loại một yêu cầu hỗ trợ khách hàng dưới đây vào đúng nhóm, và đánh giá mức độ gấp, để đội chăm sóc khách hàng xử lý theo thứ tự.
+
+Độ dài: phần <thinking> tối đa 5 câu. Phần <answer> chỉ có JSON.
+
+Cách trình bày kết quả:
+1. Trong <thinking>, ghi lại các bước lý luận ngắn: yêu cầu khách muốn gì, có thông tin nào cho thấy nhóm phân loại, và mức độ gấp dựa trên dấu hiệu nào. Phần này để kiểm toán, nên ghi rõ lý do thay vì chỉ nêu kết luận.
+2. Trong <answer>, trả về JSON theo schema dưới đây.
+
+Vì sao có hai thẻ: phần lý luận chỉ cần khi có người phải kiểm tra lại quyết định, ví dụ khi khách khiếu nại việc hoàn tiền. Chương trình chỉ đọc phần <answer>, nên phần lý luận không làm hỏng việc đọc dữ liệu.
+
+Schema trong <answer>:
+{
+  "trang_thai": "du_bang_chung" hoặc "khong_du_bang_chung",
+  "trich_dan": chuỗi, câu chép nguyên văn từ yêu cầu khách làm bằng chứng,
+  "phan_loai": "hoan_tien", "doi_hang", "ho_tro_ky_thuat", "khac", hoặc "cannot_extract",
+  "muc_do_gap": số nguyên từ 1 đến 5, hoặc "cannot_extract"
+}
+
+Ý nghĩa và lý do:
+- "trang_thai" là "khong_du_bang_chung" khi yêu cầu không đủ thông tin để phân loại. Đây là một kết quả hợp lệ. Nếu đoán bừa, đội xử lý sẽ nhận sai việc mà không biết.
+- "trich_dan" phải chép nguyên văn từ yêu cầu của khách. Chương trình sẽ kiểm tra câu này có thật sự nằm trong yêu cầu không. Viết bằng chứng trước giúp kết luận bám vào nội dung thật.
+- "cannot_extract" dùng cho từng trường khi không có dữ liệu để điền. Nhờ vậy không ai phải chọn bừa một nhóm hay một mức độ gấp.
+- "muc_do_gap" từ 1 đến 5, với 5 là gấp nhất. Chỉ điền số khi yêu cầu có dấu hiệu rõ, như khách nói hàng hỏng, cần gấp, hoặc sắp hết hạn. Nếu không có dấu hiệu thì dùng "cannot_extract".
+- "phan_loai" là "khac" khi yêu cầu không thuộc ba nhóm đầu. Dùng "khac" thay vì ép vào một nhóm không đúng.
+
+Chỉ trả về nội dung trong hai thẻ <thinking> và <answer>. Không thêm lời dẫn, không dùng khối markdown ngoài hai thẻ này. Lý do: chương trình tìm đúng thẻ <answer> để đọc, nên chữ ngoài thẻ có thể gây lỗi.
+
+Yêu cầu của khách hàng:
+Tôi đặt đơn hàng mã DH-7731 hôm 10/12. Hôm nhận hàng thì màn hình điện thoại bị vỡ ngay. Tôi muốn hoàn tiền càng sớm càng tốt vì tôi cần máy để đi làm.
