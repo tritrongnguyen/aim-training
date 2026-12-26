@@ -1,0 +1,32 @@
+Người đọc kết quả: một chương trình máy tính sẽ đọc JSON bạn trả về và lưu vào hệ thống theo dõi công việc. Không có người đọc trực tiếp, nên kết quả cần đúng định dạng để chương trình xử lý được.
+
+Mục đích: trích xuất các công việc được nhắc đến trong ghi chú cuộc họp dưới đây, để nhóm theo dõi tiến độ.
+
+Độ dài: tối đa 10 công việc. Mỗi tên công việc nên ngắn, khoảng 5 đến 12 từ, để hiển thị gọn trong bảng theo dõi.
+
+Định dạng đầu ra theo schema dưới đây:
+{
+  "cong_viec": [
+    {
+      "ten": chuỗi, tên công việc ngắn gọn,
+      "nguoi_phu_trach": chuỗi hoặc "unknown", tên người phụ trách, hoặc "unknown" nếu ghi chú không nêu,
+      "xong": true, false, hoặc "unknown"
+    }
+  ]
+}
+
+Lý do của từng phần:
+- Các khóa cố định giúp chương trình đọc kết quả mà không phải đoán cấu trúc.
+- Dùng "unknown" thay vì bỏ trống để chương trình phân biệt được "không ai phụ trách" với "ghi chú không đề cập". Hai trường hợp này cần xử lý khác nhau.
+- "xong" nhận "unknown" khi ghi chú không nói rõ trạng thái. Nếu chọn false khi không chắc, hệ thống sẽ hiển thị sai tiến độ.
+- Chỉ dùng thông tin có trong ghi chú, vì người dùng cần tin rằng mọi công việc đều có căn cứ.
+
+Khi ghi chú không có công việc nào, trả về {"cong_viec": []}.
+
+Chỉ trả về JSON. Không thêm lời dẫn, không dùng khối markdown, không thêm chữ trước hoặc sau JSON. Lý do: chương trình sẽ đọc toàn bộ phản hồi như JSON, nên mọi chữ thừa sẽ làm lỗi việc đọc.
+
+Ghi chú cuộc họp:
+Hôm nay cả nhóm review tiến độ tính năng đăng nhập bằng email.
+Phần giao diện đã xong, nhưng backend còn lỗi khi xác thực token hết hạn. Minh sẽ sửa lỗi này trước thứ Sáu.
+Lan đề xuất thêm bước kiểm thử tự động cho luồng đăng nhập trước khi release. Cả nhóm đồng ý, nhưng chưa thống nhất ai phụ trách viết test.
+Hoàn thành tài liệu API là việc đã làm xong trong tuần này, do Huy phụ trách.
