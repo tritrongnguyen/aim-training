@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "issues": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["server.mjs"],
+      "env": { "ISSUE_TOKEN": "${ISSUE_TOKEN}" }
+    }
+  }
+}

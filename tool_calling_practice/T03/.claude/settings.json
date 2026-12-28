@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": ["mcp__issues__get_issue_status"],
+    "ask": ["mcp__issues__get_issue_detail"],
+    "deny": [
+      "mcp__issues__delete_issue",
+      "Bash",
+      "Edit",
+      "Write",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+
+> t03-readonly-connector@1.0.0 test
+> node --test test.mjs
+
+delete_issue -> is_error=true Bị từ chối: connector này chỉ đọc, "delete_issue" cần quyền issues:delete. Không thử lại và không tìm cách khác; hãy báo người dùng.
+[audit] {"tool":"delete_issue","args":{"issue_id":"WEB-7"},"decision":"deny","missing_scope":"issues:delete"}
+[audit] {"tool":"get_issue_status","args":{"issue_id":"WEB-7"},"decision":"allow"}
+✔ xoá bị từ chối, dữ liệu còn nguyên, token không lộ (317.419292ms)
+✔ không có token hợp lệ thì server không chạy và không in token sai (112.533625ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 535.851458
