@@ -1,0 +1,12 @@
+```json
+{
+  "tinh_nang": null,
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Hôm qua demo xong khách khen lắm, tuần sau mình gửi báo giá nhé.",
+      "cau_hoi": "Yêu cầu này không chứa thông tin về tính năng phần mềm, không rõ cần kiểm thử chức năng nào hay hệ thống nào."
+    }
+  ],
+  "tieu_chi": []
+}
+```

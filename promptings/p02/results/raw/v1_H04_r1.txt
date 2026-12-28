@@ -1,0 +1,29 @@
+```json
+{
+  "tinh_nang": "Đổi tên hiển thị",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Người dùng được đổi tên hiển thị tối đa 3 lần mỗi tháng. Người dùng không được đổi tên hiển thị quá 1 lần mỗi tháng.",
+      "cau_hoi": "Yêu cầu có mâu thuẫn (tối đa 3 lần mỗi tháng nhưng không quá 1 lần mỗi tháng). Quy tắc chính xác về giới hạn số lần đổi tên trong một tháng là gì?"
+    }
+  ],
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "dieu_kien": "Người dùng chưa đổi tên hiển thị lần nào trong tháng hiện tại.",
+      "hanh_dong": "Người dùng thực hiện đổi tên hiển thị.",
+      "ket_qua": "Hệ thống cho phép đổi tên hiển thị thành công.",
+      "loai": "chinh",
+      "trich_dan": "Người dùng không được đổi tên hiển thị quá 1 lần mỗi tháng."
+    },
+    {
+      "id": "AC2",
+      "dieu_kien": "Người dùng đã đổi tên hiển thị 1 lần trong tháng hiện tại.",
+      "hanh_dong": "Người dùng tiếp tục yêu cầu đổi tên hiển thị trong cùng tháng đó.",
+      "ket_qua": "Hệ thống từ chối yêu cầu và hiển thị thông báo lỗi vượt quá giới hạn số lần đổi tên trong tháng.",
+      "loai": "ngoai_le",
+      "trich_dan": "Người dùng không được đổi tên hiển thị quá 1 lần mỗi tháng."
+    }
+  ]
+}
+```

@@ -1,0 +1,20 @@
+```json
+{
+  "tinh_nang": "Phiên đăng nhập và Tìm kiếm",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Phiên đăng nhập hết hạn sau 30 phút không thao tác.",
+      "cau_hoi": "Câu này quy định phiên hết hạn sau 30 phút, nhưng câu sau lại nói 2 giờ: quy tắc thời gian nào là chính xác?"
+    },
+    {
+      "trich_dan": "Tìm kiếm nên trả kết quả thật nhanh.",
+      "cau_hoi": "Tiêu chí đo lường cụ thể (thời gian tính bằng giây/mili-giây) cho từ 'thật nhanh' là gì?"
+    },
+    {
+      "trich_dan": "Phiên đăng nhập được giữ 2 giờ dù không thao tác.",
+      "cau_hoi": "Câu này quy định phiên giữ 2 giờ, mâu thuẫn với câu đầu tiên (30 phút): quy tắc nào đúng?"
+    }
+  ],
+  "tieu_chi": []
+}
+```

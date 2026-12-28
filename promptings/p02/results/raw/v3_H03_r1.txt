@@ -1,0 +1,19 @@
+{
+  "tinh_nang": "Thanh toán đơn hàng",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Trang thanh toán phải đẹp và hiện đại.",
+      "cau_hoi": "Tiêu chí cụ thể nào để xác định trang thanh toán là 'đẹp và hiện đại'?"
+    }
+  ],
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "dieu_kien": "Khách chọn 'Thanh toán khi nhận hàng'",
+      "hanh_dong": "bấm 'Xác nhận'",
+      "ket_qua": "đơn chuyển sang trạng thái 'Chờ giao'",
+      "loai": "chinh",
+      "trich_dan": "Khách chọn \"Thanh toán khi nhận hàng\" rồi bấm \"Xác nhận\" thì đơn chuyển sang trạng thái \"Chờ giao\"."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+```json
+{
+  "tinh_nang": "Hủy đơn hàng",
+  "diem_chua_ro": [],
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "dieu_kien": "Đơn hàng đang ở trạng thái chưa giao và hiển thị nút 'Hủy đơn'",
+      "hanh_dong": "Khách bấm nút 'Hủy đơn'",
+      "ket_qua": "Đơn hàng được hủy thành công",
+      "loai": "chinh",
+      "trich_dan": "Khách bấm \"Hủy đơn\" khi đơn chưa giao thì đơn được hủy."
+    },
+    {
+      "id": "AC2",
+      "dieu_kien": "Đơn hàng đang ở trạng thái đã giao",
+      "hanh_dong": "Khách xem chi tiết đơn hàng",
+      "ket_qua": "Nút 'Hủy đơn' bị vô hiệu hóa",
+      "loai": "ngoai_le",
+      "trich_dan": "Đơn đã giao thì nút \"Hủy đơn\" bị vô hiệu hóa."
+    }
+  ]
+}
+```

@@ -1,0 +1,32 @@
+```json
+{
+  "tinh_nang": "Báo cáo doanh thu và Xuất Excel",
+  "diem_chua_ro": [],
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "dieu_kien": "Quản lý đang ở trang tạo báo cáo doanh thu",
+      "hanh_dong": "Hệ thống tiến hành tạo báo cáo doanh thu",
+      "ket_qua": "Báo cáo được tạo hoàn tất trong vòng 10 giây",
+      "loai": "phi_chuc_nang",
+      "trich_dan": "Báo cáo doanh thu được tạo trong vòng 10 giây."
+    },
+    {
+      "id": "AC2",
+      "dieu_kien": "Quản lý truy cập trang báo cáo trên trình duyệt Safari 17",
+      "hanh_dong": "Xem trang báo cáo doanh thu",
+      "ket_qua": "Trang báo cáo hiển thị đúng giao diện",
+      "loai": "phi_chuc_nang",
+      "trich_dan": "Trang báo cáo hiển thị đúng trên Safari 17."
+    },
+    {
+      "id": "AC3",
+      "dieu_kien": "Quản lý đang xem trang báo cáo doanh thu",
+      "hanh_dong": "Bấm nút \"Xuất Excel\"",
+      "ket_qua": "File báo cáo được tải về thiết bị của người dùng",
+      "loai": "chinh",
+      "trich_dan": "Quản lý bấm \"Xuất Excel\" thì file báo cáo được tải về."
+    }
+  ]
+}
+```

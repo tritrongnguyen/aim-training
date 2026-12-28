@@ -1,0 +1,18 @@
+{
+  "tinh_nang": "Quản lý phiên đăng nhập và Tìm kiếm",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Tìm kiếm nên trả kết quả thật nhanh.",
+      "cau_hoi": "\"Thật nhanh\" là cụ thể bao nhiêu giây cho một lần tìm kiếm?"
+    },
+    {
+      "trich_dan": "Phiên đăng nhập hết hạn sau 30 phút không thao tác.",
+      "cau_hoi": "Thời gian hết hạn phiên đăng nhập là 30 phút hay 2 giờ vì hai câu này mâu thuẫn nhau?"
+    },
+    {
+      "trich_dan": "Phiên đăng nhập được giữ 2 giờ dù không thao tác.",
+      "cau_hoi": "Thời gian giữ phiên đăng nhập là 2 giờ hay 30 phút vì hai câu này mâu thuẫn nhau?"
+    }
+  ],
+  "tieu_chi": []
+}

@@ -1,0 +1,41 @@
+```json
+{
+  "tinh_nang": "Quản lý phiên đăng nhập và Tìm kiếm",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Phiên đăng nhập hết hạn sau 30 phút không thao tác. [...] Phiên đăng nhập được giữ 2 giờ dù không thao tác.",
+      "cau_hoi": "Yêu cầu mâu thuẫn về thời gian hết hạn phiên đăng nhập (30 phút hay 2 giờ?). Cần xác định lại thời gian chính xác."
+    },
+    {
+      "trich_dan": "Tìm kiếm nên trả kết quả thật nhanh.",
+      "cau_hoi": "Tiêu chí 'thật nhanh' là bao nhiêu giây? Cần định lượng cụ thể (ví dụ: dưới 2 giây) để có thể kiểm thử hiệu năng."
+    }
+  ],
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "dieu_kien": "Người dùng đăng nhập thành công và không thực hiện bất kỳ thao tác nào trong 30 phút",
+      "hanh_dong": "Người dùng thực hiện một hành động bất kỳ sau 30 phút",
+      "ket_qua": "Hệ thống buộc người dùng đăng xuất và chuyển hướng về trang đăng nhập",
+      "loai": "chinh",
+      "trich_dan": "Phiên đăng nhập hết hạn sau 30 phút không thao tác."
+    },
+    {
+      "id": "AC2",
+      "dieu_kien": "Người dùng đăng nhập thành công và không thao tác trong 2 giờ",
+      "hanh_dong": "Người dùng thực hiện một hành động bất kỳ sau 2 giờ",
+      "ket_qua": "Hệ thống buộc người dùng đăng xuất và chuyển hướng về trang đăng nhập",
+      "loai": "chinh",
+      "trich_dan": "Phiên đăng nhập được giữ 2 giờ dù không thao tác."
+    },
+    {
+      "id": "AC3",
+      "dieu_kien": "Người dùng ở trang tìm kiếm",
+      "hanh_dong": "Người dùng nhập từ khóa và gửi yêu cầu tìm kiếm",
+      "ket_qua": "Hệ thống trả về kết quả tìm kiếm trong thời gian quy định (phi_chuc_nang)",
+      "loai": "phi_chuc_nang",
+      "trich_dan": "Tìm kiếm nên trả kết quả thật nhanh."
+    }
+  ]
+}
+```

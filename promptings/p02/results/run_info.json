@@ -1,0 +1,9 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "temperature": 0,
+  "holdout": "7626db84f505",
+  "v1": "7f588e5ec3ed",
+  "v2": "4ffa6aa75f4d",
+  "v3": "c9031c660acf",
+  "v4": "d1a22f8b19dd"
+}

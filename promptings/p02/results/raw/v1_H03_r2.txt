@@ -1,0 +1,21 @@
+```json
+{
+  "tinh_nang": "Thanh toán khi nhận hàng",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Trang thanh toán phải đẹp và hiện đại.",
+      "cau_hoi": "Thế nào là 'đẹp và hiện đại'? Cần các tiêu chí thiết kế cụ thể nào (màu sắc, font chữ, bố cục) để tester kiểm tra?"
+    }
+  ],
+  "tieu_chi": [
+    {
+      "id": "AC1",
+      "dieu_kien": "Khách hàng đang ở trang thanh toán và đã chọn phương thức 'Thanh toán khi nhận hàng'.",
+      "hanh_dong": "Khách hàng bấm nút 'Xác nhận'.",
+      "ket_qua": "Đơn hàng được tạo thành công và chuyển sang trạng thái 'Chờ giao'.",
+      "loai": "chinh",
+      "trich_dan": "Khách chọn \"Thanh toán khi nhận hàng\" rồi bấm \"Xác nhận\" thì đơn chuyển sang trạng thái \"Chờ giao\"."
+    }
+  ]
+}
+```

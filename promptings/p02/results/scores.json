@@ -1,0 +1,492 @@
+[
+  {
+    "version": "v1",
+    "id": "H01",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": false,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v1",
+    "id": "H01",
+    "run": 2,
+    "dinh_dang": false,
+    "trich_dan": false,
+    "tieu_chi": false,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H01",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v2",
+    "id": "H01",
+    "run": 2,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v3",
+    "id": "H01",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v3",
+    "id": "H01",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H01",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H01",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H02",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v1",
+    "id": "H02",
+    "run": 2,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H02",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v2",
+    "id": "H02",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v3",
+    "id": "H02",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v3",
+    "id": "H02",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H02",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H02",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H03",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": false,
+    "chua_ro": false,
+    "dat": false
+  },
+  {
+    "version": "v1",
+    "id": "H03",
+    "run": 2,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H03",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H03",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v3",
+    "id": "H03",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v3",
+    "id": "H03",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H03",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H03",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H04",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": false,
+    "chua_ro": false,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H04",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v3",
+    "id": "H04",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H04",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H04",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H05",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H05",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v3",
+    "id": "H05",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H05",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H05",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H06",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": false,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H06",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v3",
+    "id": "H06",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H06",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H06",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H07",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H07",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v3",
+    "id": "H07",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H07",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H07",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v1",
+    "id": "H08",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": false,
+    "tieu_chi": false,
+    "chua_ro": false,
+    "dat": false
+  },
+  {
+    "version": "v2",
+    "id": "H08",
+    "run": 1,
+    "dinh_dang": false,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": false
+  },
+  {
+    "version": "v3",
+    "id": "H08",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H08",
+    "run": 1,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  },
+  {
+    "version": "v4",
+    "id": "H08",
+    "run": 2,
+    "dinh_dang": true,
+    "trich_dan": true,
+    "tieu_chi": true,
+    "chua_ro": true,
+    "dat": true
+  }
+]

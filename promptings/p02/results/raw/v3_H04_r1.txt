@@ -1,0 +1,14 @@
+{
+  "tinh_nang": "Đổi tên hiển thị",
+  "diem_chua_ro": [
+    {
+      "trich_dan": "Người dùng được đổi tên hiển thị tối đa 3 lần mỗi tháng.",
+      "cau_hoi": "Giới hạn số lần đổi tên hiển thị trong một tháng là 3 lần hay 1 lần?"
+    },
+    {
+      "trich_dan": "Người dùng không được đổi tên hiển thị quá 1 lần mỗi tháng.",
+      "cau_hoi": "Giới hạn số lần đổi tên hiển thị trong một tháng là 3 lần hay 1 lần?"
+    }
+  ],
+  "tieu_chi": []
+}
