@@ -1,0 +1,162 @@
+
+> t02-issue-server@1.0.0 test
+> tsc && node dist/smoke-test.js
+
+issue-server đang chạy (stdio)
+Transport: stdio
+
+=== search_issues {"query":"đăng nhập"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"total\": 2,\n  \"results\": [\n    {\n      \"issue_id\": \"PROJ-123\",\n      \"title\": \"Đăng nhập bị timeout\",\n      \"status\": \"In Progress\",\n      \"assignee\": \"An\"\n    },\n    {\n      \"issue_id\": \"WEB-7\",\n      \"title\": \"Giao diện đăng nhập vỡ trên mobile\",\n      \"status\": \"To Do\",\n      \"assignee\": null\n    }\n  ]\n}"
+    }
+  ]
+}
+
+=== get_issue_status {"issue_id":"PROJ-123"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"issue_id\": \"PROJ-123\",\n  \"status\": \"In Progress\",\n  \"assignee\": \"An\"\n}"
+    }
+  ]
+}
+
+=== get_issue_status {"issue_id":"NOPE-1"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Không tìm thấy issue \"NOPE-1\". Dùng search_issues để tìm mã đúng, hoặc hỏi lại người dùng."
+    }
+  ],
+  "isError": true
+}
+
+=== get_issue_status {"issue_id":"bad"}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Input validation error: Invalid arguments for tool get_issue_status: issue_id: issue_id sai định dạng: chữ hoa, dấu gạch ngang và số, ví dụ PROJ-123."
+    }
+  ],
+  "isError": true
+}
+
+=== get_issue_status {"issue_id":"WEB-7","extra":1}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Input validation error: Invalid arguments for tool get_issue_status: Unrecognized key: \"extra\""
+    }
+  ],
+  "isError": true
+}
+
+=== resources
+{
+  "resources": [
+    {
+      "name": "all-issues",
+      "title": "Danh sách issue",
+      "uri": "issue://all",
+      "description": "Toàn bộ issue",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "PROJ-123: Đăng nhập bị timeout",
+      "title": "Chi tiết issue",
+      "uri": "issue://id/PROJ-123",
+      "description": "Chi tiết một issue theo mã",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "PROJ-124: Thêm nút xuất CSV cho báo cáo",
+      "title": "Chi tiết issue",
+      "uri": "issue://id/PROJ-124",
+      "description": "Chi tiết một issue theo mã",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "WEB-7: Giao diện đăng nhập vỡ trên mobile",
+      "title": "Chi tiết issue",
+      "uri": "issue://id/WEB-7",
+      "description": "Chi tiết một issue theo mã",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "API2-4501: API /items trả 500 khi thiếu name",
+      "title": "Chi tiết issue",
+      "uri": "issue://id/API2-4501",
+      "description": "Chi tiết một issue theo mã",
+      "mimeType": "application/json"
+    }
+  ]
+}
+
+=== resource templates
+{
+  "resourceTemplates": [
+    {
+      "name": "issue",
+      "title": "Chi tiết issue",
+      "uriTemplate": "issue://id/{issue_id}",
+      "description": "Chi tiết một issue theo mã",
+      "mimeType": "application/json"
+    }
+  ]
+}
+
+=== read issue://id/WEB-7
+{
+  "contents": [
+    {
+      "uri": "issue://id/WEB-7",
+      "mimeType": "application/json",
+      "text": "{\n  \"issue_id\": \"WEB-7\",\n  \"title\": \"Giao diện đăng nhập vỡ trên mobile\",\n  \"description\": \"Nút đăng nhập bị che khi màn hình hẹp hơn 360px.\",\n  \"status\": \"To Do\",\n  \"assignee\": null\n}"
+    }
+  ]
+}
+
+=== prompts
+{
+  "prompts": [
+    {
+      "name": "summarize_issue",
+      "title": "Tóm tắt issue",
+      "description": "Tóm tắt một issue và đề xuất bước tiếp theo",
+      "arguments": [
+        {
+          "name": "issue_id",
+          "description": "Mã issue, ví dụ: PROJ-123, WEB-7, API2-4501.",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "standup_report",
+      "title": "Báo cáo standup",
+      "description": "Viết báo cáo standup từ danh sách issue hiện tại"
+    }
+  ]
+}
+
+=== prompt summarize_issue
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": {
+        "type": "text",
+        "text": "Tóm tắt issue sau trong 2-3 câu và đề xuất bước tiếp theo:\n\n{\n  \"issue_id\": \"PROJ-123\",\n  \"title\": \"Đăng nhập bị timeout\",\n  \"description\": \"Người dùng bị timeout sau 30 giây khi đăng nhập vào giờ cao điểm.\",\n  \"status\": \"In Progress\",\n  \"assignee\": \"An\"\n}"
+      }
+    }
+  ]
+}
+
+TẤT CẢ KIỂM TRA ĐỀU ĐẠT

@@ -1,0 +1,26 @@
+{
+  "name": "t02-issue-server",
+  "version": "1.0.0",
+  "description": "Simple MCP server for searching issues",
+  "scripts": {
+    "test": "tsc && node dist/smoke-test.js",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "inspect": "tsc && npx @modelcontextprotocol/inspector node dist/index.js",
+    "start:http": "node dist/http.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "private": "true",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}
