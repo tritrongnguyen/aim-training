@@ -1,0 +1,1 @@
+Nhập sai mật khẩu 5 lần liên tiếp thì khóa tài khoản 15 phút. Tài khoản bị khóa mà đăng nhập thì báo "Tài khoản tạm khóa". Sau 3 lần sai thì tài khoản bị khóa vĩnh viễn. API đăng nhập phản hồi dưới 2 giây.

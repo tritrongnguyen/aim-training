@@ -1,0 +1,1 @@
+Là khách hàng, khi giỏ hàng có ít nhất 1 sản phẩm, tôi bấm "Đặt hàng" thì hệ thống tạo đơn và gửi email xác nhận. Đơn từ 500.000đ trở lên được miễn phí vận chuyển.
