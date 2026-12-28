@@ -2,6 +2,10 @@
 name: jmx-review
 description: Review an Apache JMeter test plan (.jmx file, which is XML) for load-testing mistakes. Use this when the user attaches, names, or pastes a .jmx file or JMeter XML, or asks to review, audit, check, or fix a JMeter test plan or script, even with short requests like "jmx này ổn không", "check test plan này giúp mình", or "review file jmeter". It checks thread groups and ramp-up, loops that never end, missing timers (think time), missing response assertions, hardcoded hosts and passwords, and listeners left on during runs. Do NOT use it for general questions about load testing or performance testing (for example "load testing là gì", "khác gì stress test", "nên đo gì"), for comparing tools such as JMeter, k6 or Gatling, for explaining how JMeter works, or for writing a new test plan from scratch. Answer those questions directly without this skill.
 allowed-tools: Bash(python3 .claude/skills/jmx-review/scripts/check_jmx.py:*) Read
+metadata:
+  owner: "tritrongnguyen"
+  version: "1.1.0"
+  sunset: "2027-06-30"
 ---
 
 # JMX Review

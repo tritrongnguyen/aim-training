@@ -1,0 +1,1 @@
+Trang tìm kiếm phải nhanh và dễ dùng. Người dùng gõ từ khóa rồi nhấn Enter thì thấy danh sách sản phẩm khớp tên.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jmeterTestPlan version="1.2" properties="5.0">
+  <hashTree>
+    <TestPlan testclass="TestPlan" testname="Shop load"/>
+    <hashTree>
+      <ThreadGroup testclass="ThreadGroup" testname="Browse users">
+        <stringProp name="ThreadGroup.num_threads">50</stringProp>
+        <stringProp name="ThreadGroup.ramp_time">60</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController">
+          <stringProp name="LoopController.loops">10</stringProp>
+        </elementProp>
+      </ThreadGroup>
+      <hashTree>
+        <ConstantTimer testclass="ConstantTimer" testname="Think time"/>
+        <hashTree/>
+        <HTTPSamplerProxy testclass="HTTPSamplerProxy" testname="Items">
+          <stringProp name="HTTPSampler.domain">${host}</stringProp>
+          <stringProp name="HTTPSampler.path">/api/items</stringProp>
+        </HTTPSamplerProxy>
+        <hashTree>
+          <ResponseAssertion testclass="ResponseAssertion" testname="200 check"/>
+          <hashTree/>
+        </hashTree>
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>

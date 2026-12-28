@@ -1,0 +1,14 @@
+{
+  "name": "get_issue_status",
+  "description": "Tra cứu trạng thái hiện tại của một issue (ví dụ: To Do, In Progress, Done) theo mã issue. Chỉ dùng khi người dùng hỏi về trạng thái của một issue cụ thể và đã cung cấp mã issue. Không dùng để tạo, sửa hay tìm kiếm issue.",
+  "parameters": {
+    "type": "OBJECT",
+    "properties": {
+      "issue_id": {
+        "type": "STRING",
+        "description": "Mã issue, gồm tiền tố viết hoa, dấu gạch ngang và số. Ví dụ: PROJ-123, WEB-7, API2-4501."
+      }
+    },
+    "required": ["issue_id"]
+  }
+}

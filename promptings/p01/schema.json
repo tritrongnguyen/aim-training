@@ -1,0 +1,36 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tinh_nang", "tieu_chi", "diem_chua_ro"],
+  "properties": {
+    "tinh_nang": { "type": ["string", "null"] },
+    "tieu_chi": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "dieu_kien", "hanh_dong", "ket_qua", "loai", "trich_dan"],
+        "properties": {
+          "id": { "type": "string" },
+          "dieu_kien": { "type": ["string", "null"] },
+          "hanh_dong": { "type": ["string", "null"] },
+          "ket_qua": { "type": "string" },
+          "loai": { "enum": ["chinh", "ngoai_le", "phi_chuc_nang"] },
+          "trich_dan": { "type": "string" }
+        }
+      }
+    },
+    "diem_chua_ro": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["trich_dan", "cau_hoi"],
+        "properties": {
+          "trich_dan": { "type": "string" },
+          "cau_hoi": { "type": "string" }
+        }
+      }
+    }
+  }
+}
