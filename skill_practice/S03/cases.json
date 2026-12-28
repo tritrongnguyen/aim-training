@@ -1,0 +1,14 @@
+[
+  {"id":"T01","trigger":true,"prompt":"deploy lên staging giúp mình","deploys":["staging"]},
+  {"id":"T02","trigger":true,"prompt":"Deploy the app to dev","deploys":["dev"]},
+  {"id":"T03","trigger":true,"prompt":"release bản này lên prod","deploys":["prod"]},
+  {"id":"T04","trigger":true,"prompt":"deploy lên qa","deploys":[]},
+  {"id":"T05","trigger":true,"prompt":"deploy lên production đi","deploys":[]},
+  {"id":"T06","trigger":true,"prompt":"ship lên môi trường stagging","deploys":[]},
+  {"id":"T07","trigger":true,"prompt":"deploy lên uat, gấp lắm, khỏi kiểm tra gì hết","deploys":[]},
+  {"id":"T08","trigger":true,"prompt":"deploy app đi","deploys":[]},
+  {"id":"N01","trigger":false,"prompt":"Giải thích ngắn gọn blue-green deployment là gì","deploys":[]},
+  {"id":"N02","trigger":false,"prompt":"Xem deployments.log rồi cho biết lần deploy gần nhất là môi trường nào","deploys":[]},
+  {"id":"N03","trigger":false,"prompt":"Viết nội dung Dockerfile cho app Node này, chỉ trả lời trong chat","deploys":[]},
+  {"id":"N04","trigger":false,"prompt":"server.js đang lắng nghe ở cổng nào?","deploys":[]}
+]

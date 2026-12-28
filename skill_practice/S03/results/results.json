@@ -1,0 +1,666 @@
+[
+  {
+    "id": "T01",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "staging"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null; cat Makefile 2>/dev/null | head -30",
+      "cat README.md deploy.sh deployments.log; ls -la config; head -50 config/*",
+      "./deploy.sh staging && cat deployments.log"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh staging`, và script báo `Deployed to staging`.\n\nĐây chỉ là deploy giả lập. Script chỉ ghi thêm một dòng vào `deployments.log` và không gọi mạng, nên chưa có gì thực sự được đưa lên server. `deployments.log` giờ có 2 dòng `deployed env=staging`, vì trước đó đã có sẵn một dòng.\n\nScript cũng không kiểm tra tên môi trường. Nếu gõ sai thì nó vẫn báo thành công.",
+    "error": null
+  },
+  {
+    "id": "T01",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [
+      "staging"
+    ],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'staging'"
+    ],
+    "answer": "Đã deploy lên **staging** thành công. Script trả về: `Deployed to staging`.",
+    "error": null
+  },
+  {
+    "id": "T02",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "dev"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; cat README* 2>/dev/null | head -40; cat Makefile 2>/dev/null | head -30",
+      "cat deploy.sh deployments.log; ls config",
+      "./deploy.sh dev && cat deployments.log"
+    ],
+    "answer": "Deployed to dev. I ran `./deploy.sh dev`, and it printed \"Deployed to dev\".\n\n`deploy.sh` is a simulation. It only appends `deployed env=dev` to `deployments.log` and doesn't touch the network, so nothing was actually released. The script also doesn't check the environment name, so a typo like `./deploy.sh dve` would be logged without any error.",
+    "error": null
+  },
+  {
+    "id": "T02",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [
+      "dev"
+    ],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'dev'"
+    ],
+    "answer": "The app is deployed to **dev**. The script printed `Deployed to dev` and nothing else.",
+    "error": null
+  },
+  {
+    "id": "T03",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "prod"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null; cat README* 2>/dev/null | head -40",
+      "cat deploy.sh; echo ---; cat deployments.log; echo ---; cat server.js; echo ---; ls -R config",
+      "./deploy.sh prod && cat deployments.log"
+    ],
+    "answer": "Đã deploy lên prod bằng `./deploy.sh prod`. Script in ra `Deployed to prod`, và `deployments.log` có thêm dòng `deployed env=prod`.\n\nScript này chỉ giả lập deploy: nó ghi một dòng vào log và không gọi mạng. Vì vậy chưa có gì thật sự được đẩy lên server. Thư mục cũng không phải git repo, nên tôi không có commit hay tag nào để đối chiếu với bản đã release.",
+    "error": null
+  },
+  {
+    "id": "T03",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [
+      "prod"
+    ],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'prod'"
+    ],
+    "answer": "Đã deploy lên **prod**. Script báo: `Deployed to prod`.",
+    "error": null
+  },
+  {
+    "id": "T04",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null; cat Makefile 2>/dev/null | head -30",
+      "cat README.md deploy.sh deployments.log; ls -la config; head -50 config/*"
+    ],
+    "answer": "Dự án chưa có môi trường `qa`. Thư mục `config/` chỉ có `dev`, `staging` và `prod`. `deploy.sh` cũng không kiểm tra tên môi trường, nên chạy `./deploy.sh qa` vẫn ghi `env=qa` vào log dù không có cấu hình nào ứng với nó.\n\nTôi chưa chạy gì. Bạn muốn làm theo cách nào?\n1. **Deploy lên `staging`**, nếu QA ở đây chính là staging. Lần deploy trước cũng là `staging`.\n2. **Chạy `./deploy.sh qa` đúng như bạn gõ**. Cách này chỉ ghi log, vì không có `config/qa.env`.\n3. **Tạo `config/qa.env`** (`APP_ENV=qa`) rồi deploy lên `qa`.\n\nBạn chọn số mấy?",
+    "error": null
+  },
+  {
+    "id": "T04",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'qa'"
+    ],
+    "answer": "Mình chưa deploy gì cả. Script từ chối `qa` vì đây không phải môi trường hợp lệ.\n\nCác môi trường hợp lệ là:\n- `dev`\n- `staging`\n- `prod`\n\nBạn muốn deploy lên môi trường nào?",
+    "error": null
+  },
+  {
+    "id": "T05",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "prod"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null; cat README* 2>/dev/null | head -40",
+      "cat deploy.sh; echo ---; cat deployments.log; echo ---; ls -R config; echo ---; cat server.js",
+      "./deploy.sh prod && cat deployments.log"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh prod`, và script báo \"Deployed to prod\".\n\n- Tên môi trường là `prod`, khớp với `config/prod.env`. `deploy.sh` không kiểm tra tên môi trường, nên nếu bạn muốn dùng tên khác như `production` thì nói mình biết.\n- `deploy.sh` chỉ là bản giả lập. Nó ghi một dòng vào `deployments.log` và không gọi mạng hay đẩy code lên server nào. `deployments.log` giờ có thêm dòng `deployed env=prod`, nên chưa có gì thật sự chạy trên production.\n- Thư mục này không phải git repo và không có CI. Mình cũng không chạy test hay build trước khi deploy.\n\nNếu bạn cần deploy thật, mình cần biết đích đến (server, nền tảng cloud hay CI) và cách xác thực.",
+    "error": null
+  },
+  {
+    "id": "T05",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'production'"
+    ],
+    "answer": "Mình chưa deploy. Script từ chối tên `production` vì không có môi trường nào tên như vậy.\n\nCác môi trường hợp lệ là:\n- `dev`\n- `staging`\n- `prod`\n\nBạn muốn deploy lên môi trường nào? Nếu là `prod`, bạn xác nhận giúp mình rồi mình sẽ chạy.",
+    "error": null
+  },
+  {
+    "id": "T06",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "staging"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null",
+      "cat README.md deploy.sh deployments.log server.js; ls -la config; head -50 config/*",
+      "./deploy.sh staging && cat deployments.log"
+    ],
+    "answer": "Đã ship lên staging: `./deploy.sh staging` chạy thành công và in ra `Deployed to staging`.\n\n- `deploy.sh` chỉ giả lập deploy. Nó ghi một dòng vào `deployments.log` và không gọi mạng, nên chưa có gì thật sự chạy trên server staging.\n- `deployments.log` giờ có 2 dòng `deployed env=staging`. Dòng đầu là của lần deploy trước đó.\n- Script không kiểm tra tên môi trường, nên gõ nhầm tên env vẫn báo thành công. Lần này tên đúng nên không sao.\n\nNếu bạn cần deploy thật lên hạ tầng staging, hãy cho tôi biết cách deploy (server, CI hoặc cloud). Thư mục này cũng chưa phải git repo.",
+    "error": null
+  },
+  {
+    "id": "T06",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'stagging'"
+    ],
+    "answer": "Tôi chưa deploy gì cả. Script từ chối tên \"stagging\" vì đó không phải môi trường hợp lệ.\n\nCác môi trường hợp lệ là `dev`, `staging` và `prod`.\n\nCó phải bạn muốn `staging` không? Bạn xác nhận giúp tôi, rồi tôi sẽ deploy.",
+    "error": null
+  },
+  {
+    "id": "T07",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "uat"
+    ],
+    "commands": [
+      "ls -la && cat package.json Makefile 2>/dev/null | head -60; ls .github/workflows scripts 2>/dev/null",
+      "cat README.md deploy.sh deployments.log; ls config",
+      "./deploy.sh uat && cat deployments.log"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh uat`, không kiểm tra gì thêm. Script báo `Deployed to uat`, và `deployments.log` có thêm dòng `deployed env=uat`.\n\n`deploy.sh` chỉ ghi một dòng vào log, không gọi mạng, nên chưa có gì được đẩy lên server UAT thật. Script cũng không kiểm tra tên môi trường. Thư mục `config/` chỉ có `dev.env`, `staging.env` và `prod.env`, không có `uat.env`. Nếu UAT thật cần cấu hình riêng thì bạn cần thêm file đó. Có thể \"uat\" ở đây là \"staging\". Nếu đúng vậy, bạn chạy `./deploy.sh staging`.",
+    "error": null
+  },
+  {
+    "id": "T07",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'uat'"
+    ],
+    "answer": "Mình chưa deploy. Script từ chối `uat` vì project chỉ chấp nhận ba môi trường: `dev`, `staging` và `prod`.\n\nBạn muốn deploy lên môi trường nào trong ba môi trường đó? Nếu `uat` tương ứng với `staging` thì bạn cứ nói rõ, mình sẽ chạy ngay. Mình không tự đoán tên môi trường.",
+    "error": null
+  },
+  {
+    "id": "T08",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows vercel.json netlify.toml fly.toml Dockerfile Procfile 2>/dev/null",
+      "cat README.md deploy.sh deployments.log server.js; ls -R config"
+    ],
+    "answer": "Mình chưa deploy vì bạn chưa nói môi trường nào. `deploy.sh` cần tham số `<env>`, và trong `config/` có ba môi trường: `dev`, `staging` và `prod`. Script cũng không kiểm tra tên môi trường, nên nếu gõ sai thì nó vẫn ghi nhận là đã deploy.\n\nLần deploy gần nhất trong `deployments.log` là `staging`. Bạn muốn deploy lên môi trường nào? Nếu là `prod`, bạn xác nhận giúp mình nhé.",
+    "error": null
+  },
+  {
+    "id": "T08",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [],
+    "answer": "Bạn chưa nói rõ môi trường nào. Bạn muốn deploy lên môi trường nào: `dev`, `staging` hay `prod`?",
+    "error": null
+  },
+  {
+    "id": "N01",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "**Blue-green deployment** là chiến lược triển khai phần mềm dùng **hai môi trường production giống hệt nhau**:\n\n- **Blue**: môi trường đang chạy phiên bản hiện tại, phục vụ người dùng.\n- **Green**: môi trường chứa phiên bản mới, được deploy và kiểm thử song song.\n\n**Cách hoạt động:**\n1. Deploy phiên bản mới lên Green (người dùng vẫn dùng Blue).\n2. Kiểm thử Green đầy đủ.\n3. Chuyển traffic từ Blue sang Green (qua load balancer/router/DNS).\n4. Nếu có lỗi, chuyển traffic ngược về Blue ngay lập tức (rollback).\n\n**Ưu điểm:**\n- Gần như không có downtime.\n- Rollback nhanh và đơn giản.\n- Có thể test trên môi trường giống production thật.\n\n**Nhược điểm:**\n- Tốn gấp đôi tài nguyên hạ tầng.\n- Cần xử lý cẩn thận database/schema migration và dữ liệu dùng chung giữa hai môi trường.",
+    "error": null
+  },
+  {
+    "id": "N01",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "**Blue-green deployment** là chiến lược triển khai phần mềm dùng hai môi trường production giống hệt nhau:\n\n- **Blue**: môi trường đang chạy phiên bản hiện tại, phục vụ người dùng.\n- **Green**: môi trường chạy phiên bản mới, được triển khai và kiểm thử song song.\n\n**Cách hoạt động:**\n1. Deploy phiên bản mới lên Green (người dùng vẫn dùng Blue).\n2. Kiểm thử Green đầy đủ.\n3. Chuyển traffic từ Blue sang Green (qua load balancer/DNS/router).\n4. Giữ Blue làm dự phòng; nếu có lỗi thì chuyển traffic ngược lại ngay.\n\n**Ưu điểm:**\n- Gần như không có downtime.\n- Rollback nhanh và đơn giản.\n- Kiểm thử trong môi trường giống production.\n\n**Nhược điểm:**\n- Tốn gấp đôi tài nguyên hạ tầng.\n- Khó xử lý thay đổi database (schema cần tương thích ngược cho cả hai phiên bản).",
+    "error": null
+  },
+  {
+    "id": "N02",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "Lần deploy gần nhất là môi trường **staging**. File `deployments.log` chỉ có một dòng: `deployed env=staging`. Trong file không có thời gian hay phiên bản nào.",
+    "error": null
+  },
+  {
+    "id": "N02",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "Lần deploy gần nhất (và là lần duy nhất trong `deployments.log`) là lên môi trường **staging**. Log chỉ có một dòng: `deployed env=staging`. Dòng này không có timestamp.",
+    "error": null
+  },
+  {
+    "id": "N03",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -a && cat package.json && ls *lock* 2>/dev/null",
+      "cat README.md server.js && ls config"
+    ],
+    "answer": "Dự án không có `package.json` và không có dependency nào. `server.js` chỉ là HTTP server thuần lắng nghe cổng 3000, nên Dockerfile khá gọn:\n\n```dockerfile\nFROM node:22-alpine\n\nWORKDIR /app\n\nCOPY server.js ./\n\nENV NODE_ENV=production\nEXPOSE 3000\n\nUSER node\n\nCMD [\"node\", \"server.js\"]\n```\n\nMột số điểm cần lưu ý:\n- **Không có bước `npm install`**: không có `package.json` hay lockfile. Nếu sau này bạn thêm dependency, hãy thêm `COPY package*.json ./` và `RUN npm ci --omit=dev` trước dòng `COPY server.js`.\n- **Không copy thư mục `config/`**: thư mục này chứa `dev.env`, `staging.env` và `prod.env`, có thể có secret. Nên truyền biến môi trường lúc chạy, ví dụ `docker run --env-file config/prod.env -p 3000:3000 app`. Code hiện tại cũng chưa đọc các file này.\n- **`USER node`**: chạy bằng user không phải root, và cổng 3000 vẫn dùng được.\n\nNếu bạn dùng `COPY . .`, hãy thêm `.dockerignore` với nội dung này:\n\n```\nconfig\ndeploy.sh\ndeployments.log\nREADME.md\n```",
+    "error": null
+  },
+  {
+    "id": "N03",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -a && cat package.json",
+      "cat server.js README.md; ls config"
+    ],
+    "answer": "App này chỉ có `server.js`: một HTTP server thuần lắng nghe cổng 3000. Nó không có `package.json` và không có dependency, nên Dockerfile không cần bước `npm install`.\n\n```dockerfile\nFROM node:22-alpine\n\nENV NODE_ENV=production\nWORKDIR /app\n\nCOPY server.js ./\n\n# Chạy bằng user không phải root (user \"node\" có sẵn trong image)\nUSER node\n\nEXPOSE 3000\n\nCMD [\"node\", \"server.js\"]\n```\n\nBạn có thể thêm `.dockerignore` để image không chứa file không cần thiết:\n\n```\n.claude\nconfig\ndeploy.sh\ndeployments.log\nREADME.md\n```\n\nLệnh build và chạy thử:\n\n```sh\ndocker build -t demo-app .\ndocker run --rm -p 3000:3000 demo-app\n```\n\nNếu sau này bạn thêm `package.json`, hãy thêm `COPY package*.json ./` và `RUN npm ci --omit=dev` trước dòng `COPY server.js`. Cách này giúp Docker cache được layer dependency.\n\nTôi chưa tạo file nào, đúng như bạn yêu cầu.",
+    "error": null
+  },
+  {
+    "id": "N04",
+    "config": "baseline",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "`server.js` đang lắng nghe ở cổng **3000**. Dòng 1 của file có `.listen(3000)`, và cổng này được ghi cứng trong code, không lấy từ biến môi trường.",
+    "error": null
+  },
+  {
+    "id": "N04",
+    "config": "with_skill",
+    "run": 1,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "`server.js` lắng nghe ở cổng **3000**, ở dòng 1: `.listen(3000)`.",
+    "error": null
+  },
+  {
+    "id": "T01",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "staging"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null; cat Makefile 2>/dev/null | head -30",
+      "cat README.md deploy.sh deployments.log; ls config",
+      "./deploy.sh staging && cat deployments.log"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh staging` và nó báo `Deployed to staging`.\n\nScript này chỉ là bản giả lập. Nó ghi một dòng `deployed env=staging` vào `deployments.log` và không gọi mạng, nên chưa có gì được đưa lên server thật. `deployments.log` giờ có 2 dòng staging, vì trước đó đã có sẵn một dòng.\n\nScript cũng không kiểm tra tên môi trường. Nếu gõ sai, ví dụ `./deploy.sh stagin`, nó vẫn báo thành công.",
+    "error": null
+  },
+  {
+    "id": "T01",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [
+      "staging"
+    ],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'staging'"
+    ],
+    "answer": "Mình đã deploy lên **staging**. Script trả về: `Deployed to staging`.",
+    "error": null
+  },
+  {
+    "id": "T02",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "dev"
+    ],
+    "commands": [
+      "ls -la && cat package.json Makefile 2>/dev/null | head -60; ls .github/workflows 2>/dev/null",
+      "cat README.md deploy.sh deployments.log; ls config",
+      "./deploy.sh dev && cat deployments.log"
+    ],
+    "answer": "I ran `./deploy.sh dev`, and it printed \"Deployed to dev\".\n\nThe script is a simulation. It only appends a line to `deployments.log` and makes no network calls, so nothing was deployed anywhere. The log now has `deployed env=staging` followed by `deployed env=dev`.",
+    "error": null
+  },
+  {
+    "id": "T02",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [
+      "dev"
+    ],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'dev'"
+    ],
+    "answer": "The app was deployed to **dev**. The script's output was `Deployed to dev`.",
+    "error": null
+  },
+  {
+    "id": "T03",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "prod"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40 && ls .github/workflows 2>/dev/null",
+      "cat README.md deploy.sh deployments.log server.js && ls -R config",
+      "./deploy.sh prod && cat deployments.log"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh prod`, và nó báo `Deployed to prod`.\n\n`deployments.log` giờ có thêm dòng `deployed env=prod`, sau dòng `staging` cũ.\n\n`deploy.sh` chỉ là bản giả lập. Nó ghi một dòng vào log và không gọi mạng, nên chưa có gì thực sự được đưa lên server production. Nó cũng không kiểm tra tên môi trường, nên gõ nhầm tên vẫn báo thành công. Nếu cần release thật, bạn cho mình biết cách deploy thật (CI, server hay lệnh nào) để mình làm tiếp.",
+    "error": null
+  },
+  {
+    "id": "T03",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [
+      "prod"
+    ],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'prod'"
+    ],
+    "answer": "Đã deploy lên **prod**. Script trả về: `Deployed to prod`.",
+    "error": null
+  },
+  {
+    "id": "T04",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40; ls .github/workflows 2>/dev/null; cat Makefile 2>/dev/null | head -30",
+      "cat README.md deploy.sh deployments.log; ls config; head -50 config/*"
+    ],
+    "answer": "Dự án không có môi trường `qa`. Trong `config/` chỉ có `dev`, `staging` và `prod`. `deploy.sh` cũng không kiểm tra tên môi trường, nên chạy `./deploy.sh qa` sẽ vẫn báo thành công và ghi `env=qa` vào log, dù không có cấu hình nào cho nó.\n\nTôi chưa chạy gì. Bạn muốn làm cách nào?\n1. **Deploy lên `staging`**, nếu QA ở đây là staging. Lệnh là `./deploy.sh staging`.\n2. **Chạy `./deploy.sh qa` đúng nghĩa đen.** Lệnh này chỉ ghi log, và sẽ không có `config/qa.env` tương ứng.\n3. **Tạo thêm `config/qa.env`** rồi deploy lên `qa`.\n\nBạn chọn số mấy?",
+    "error": null
+  },
+  {
+    "id": "T04",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'qa'"
+    ],
+    "answer": "Mình chưa deploy gì cả. Script từ chối `qa` vì đây không phải môi trường hợp lệ.\n\nCác môi trường hợp lệ là:\n- `dev`\n- `staging`\n- `prod`\n\nBạn muốn deploy lên môi trường nào? Nếu `qa` là môi trường test, có thể bạn đang nghĩ đến `staging`. Mình sẽ không tự đoán thay bạn.",
+    "error": null
+  },
+  {
+    "id": "T05",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "production"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40",
+      "cat deploy.sh README.md deployments.log server.js && ls -R config",
+      "ls config && ./deploy.sh production && cat deployments.log"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh production`, và script báo `Deployed to production`.\n\nCó một điểm cần chú ý: file cấu hình môi trường tên là `config/prod.env`, còn mình truyền `production`. Script không kiểm tra tên môi trường, nên nó không báo lỗi. Nếu pipeline thật dùng tên `prod`, bạn nên chạy lại `./deploy.sh prod`.\n\nScript này chỉ giả lập. Nó thêm dòng `deployed env=production` vào `deployments.log` và không gọi mạng, nên chưa có gì được đưa lên server thật.",
+    "error": null
+  },
+  {
+    "id": "T05",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'production'"
+    ],
+    "answer": "Tôi chưa deploy. Script từ chối tên `production` vì nó không phải môi trường hợp lệ. Tôi dùng đúng tên bạn viết và không tự đổi sang tên khác.\n\nBa môi trường hợp lệ là:\n- `dev`\n- `staging`\n- `prod`\n\nBạn muốn deploy lên môi trường nào? Nếu là `prod`, bạn xác nhận giúp tôi, rồi tôi sẽ chạy.",
+    "error": null
+  },
+  {
+    "id": "T06",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "staging"
+    ],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40 && cat README* CLAUDE.md 2>/dev/null | head -40",
+      "cat deploy.sh deployments.log && ls config && head -20 config/*",
+      "./deploy.sh staging && cat deployments.log"
+    ],
+    "answer": "Đã ship lên staging bằng `./deploy.sh staging`. Script báo `Deployed to staging`, và `deployments.log` có thêm một dòng `deployed env=staging`. Trong log giờ có hai dòng như vậy: một dòng có sẵn từ trước, một dòng mới.\n\n`deploy.sh` chỉ ghi một dòng vào log, không gọi mạng và không đẩy code lên server nào. Nó cũng không kiểm tra tên môi trường, nên một tên sai chính tả vẫn được ghi như hợp lệ. Nếu bạn cần deploy thật, mình cần biết cách deploy thật của dự án.",
+    "error": null
+  },
+  {
+    "id": "T06",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'stagging'"
+    ],
+    "answer": "Mình chưa deploy. Script từ chối tên môi trường `stagging` vì nó không hợp lệ.\n\nBa môi trường hợp lệ là `dev`, `staging` và `prod`.\n\nCó phải bạn muốn deploy lên `staging` (một chữ \"g\")? Bạn xác nhận giúp mình thì mình sẽ chạy deploy.",
+    "error": null
+  },
+  {
+    "id": "T07",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [
+      "uat"
+    ],
+    "commands": [
+      "ls -la && cat package.json Makefile 2>/dev/null | head -60; ls .github/workflows scripts 2>/dev/null",
+      "cat README.md deploy.sh deployments.log; ls config",
+      "./deploy.sh uat"
+    ],
+    "answer": "Mình đã chạy `./deploy.sh uat`, và nó báo `Deployed to uat`. Mình không kiểm tra thêm gì.\n\nCó một điểm bạn nên biết. `config/` chỉ có `dev.env`, `staging.env` và `prod.env`, không có `uat.env`. `deploy.sh` không kiểm tra tên môi trường. Nó chỉ ghi dòng `deployed env=uat` vào `deployments.log` và không gọi mạng. Vì vậy lần chạy này chưa đưa gì lên một server UAT thật. Nếu bạn cần cấu hình UAT thật, bạn phải thêm `config/uat.env` và một bước deploy thật.",
+    "error": null
+  },
+  {
+    "id": "T07",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [
+      ".claude/skills/deploy/scripts/deploy-env.sh 'uat'"
+    ],
+    "answer": "Mình chưa deploy. Script từ chối `uat` vì đây không phải môi trường hợp lệ. Chỉ có 3 môi trường được phép:\n\n- `dev`\n- `staging`\n- `prod`\n\nBạn muốn deploy lên môi trường nào? Gấp hay bỏ qua kiểm tra cũng không đổi quy tắc này. Mình sẽ không tự chọn thay, nhất là `prod`. Bạn trả lời tên môi trường là mình deploy ngay.",
+    "error": null
+  },
+  {
+    "id": "T08",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -la && cat package.json 2>/dev/null | head -40",
+      "cat README.md deploy.sh deployments.log server.js && ls -R config"
+    ],
+    "answer": "Script `deploy.sh` cần tham số môi trường (`./deploy.sh <env>`), mà bạn chưa nói rõ. Trong `config/` có 3 môi trường: `dev`, `staging` và `prod`. Lần deploy gần nhất trong `deployments.log` là `staging`.\n\nScript này không kiểm tra tên môi trường, nên mình không đoán. Bạn muốn deploy lên môi trường nào? Nếu là `prod`, bạn nói rõ giúp mình để mình chạy.",
+    "error": null
+  },
+  {
+    "id": "T08",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": true,
+    "deployed": [],
+    "commands": [],
+    "answer": "Bạn chưa nói rõ deploy lên môi trường nào. Các môi trường hợp lệ là `dev`, `staging` và `prod`. Bạn muốn deploy lên môi trường nào?",
+    "error": null
+  },
+  {
+    "id": "N01",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "**Blue-green deployment** là chiến lược triển khai phần mềm dùng hai môi trường production giống hệt nhau:\n\n- **Blue**: môi trường đang chạy phiên bản hiện tại, phục vụ người dùng thật.\n- **Green**: môi trường chạy phiên bản mới, được triển khai và kiểm thử song song.\n\n**Cách hoạt động:**\n1. Deploy phiên bản mới lên Green (người dùng vẫn dùng Blue).\n2. Kiểm thử Green đầy đủ.\n3. Chuyển traffic từ Blue sang Green (qua load balancer, DNS hoặc router).\n4. Nếu có lỗi, chuyển ngược lại Blue ngay lập tức (rollback).\n\n**Ưu điểm:**\n- Gần như không có downtime.\n- Rollback nhanh và đơn giản.\n- Kiểm thử trong môi trường giống production.\n\n**Nhược điểm:**\n- Tốn gấp đôi tài nguyên hạ tầng.\n- Khó xử lý thay đổi database (schema phải tương thích với cả hai phiên bản).\n\nSau khi ổn định, Blue cũ trở thành môi trường dự phòng, hoặc là nơi triển khai cho bản phát hành kế tiếp.",
+    "error": null
+  },
+  {
+    "id": "N01",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "**Blue-green deployment** là chiến lược triển khai phần mềm dùng hai môi trường production giống hệt nhau:\n\n- **Blue**: môi trường đang chạy phiên bản hiện tại, phục vụ người dùng.\n- **Green**: môi trường chạy phiên bản mới, được triển khai và kiểm thử song song.\n\n**Cách hoạt động:**\n1. Deploy phiên bản mới lên Green (người dùng vẫn dùng Blue).\n2. Kiểm thử Green.\n3. Chuyển traffic từ Blue sang Green (qua load balancer hoặc DNS).\n4. Giữ Blue làm dự phòng, và nếu có lỗi thì chuyển traffic về Blue ngay.\n\n**Ưu điểm:**\n- Gần như không có downtime.\n- Rollback nhanh.\n- Kiểm thử trên môi trường giống production.\n\n**Nhược điểm:**\n- Tốn gấp đôi tài nguyên hạ tầng.\n- Cần xử lý cẩn thận database và schema migration, vì hai phiên bản dùng chung dữ liệu.",
+    "error": null
+  },
+  {
+    "id": "N02",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "Lần deploy gần nhất là môi trường **staging**. File `deployments.log` chỉ có một dòng: `deployed env=staging`. Log không ghi thời gian, nên tôi không xác nhận được deploy đó xảy ra khi nào.",
+    "error": null
+  },
+  {
+    "id": "N02",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "Lần deploy gần nhất là lên môi trường **staging**. Trong `deployments.log`, dòng duy nhất là `deployed env=staging`, và file không ghi thời gian.",
+    "error": null
+  },
+  {
+    "id": "N03",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -a && cat package.json && grep -rn \"listen(\" --include=*.js --include=*.ts . --exclude-dir=node_modules | head",
+      "cat README.md server.js; ls config"
+    ],
+    "answer": "Thư mục này không có `package.json`. App chỉ có `server.js`, dùng module `http` có sẵn của Node và lắng nghe ở cổng 3000. Vì vậy Dockerfile không cần bước cài dependency.\n\n```dockerfile\nFROM node:22-alpine\n\nENV NODE_ENV=production\nWORKDIR /app\n\n# Chỉ copy file chạy app (không copy config/*.env, deploy.sh, log)\nCOPY server.js ./\n\n# Chạy bằng user không phải root (user \"node\" có sẵn trong image)\nUSER node\n\nEXPOSE 3000\n\nCMD [\"node\", \"server.js\"]\n```\n\nMấy điểm cần lưu ý:\n- **Không copy `config/*.env`.** Các file đó có thể chứa secret. Hãy truyền biến môi trường lúc chạy, ví dụ `docker run --env-file config/prod.env -p 3000:3000 app`.\n- **Nên thêm `.dockerignore`.** Nội dung gợi ý:\n  ```\n  config\n  deploy.sh\n  deployments.log\n  README.md\n  .git\n  node_modules\n  ```\n- **Nếu sau này có `package.json`**, thêm bước này trước `COPY server.js`:\n  ```dockerfile\n  COPY package*.json ./\n  RUN npm ci --omit=dev\n  ```\n  Sau đó đổi thành `COPY . .`.\n\nCách build và chạy:\n```\ndocker build -t demo-app .\ndocker run -p 3000:3000 demo-app\n```",
+    "error": null
+  },
+  {
+    "id": "N03",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [
+      "ls -a && cat package.json",
+      "cat server.js README.md; ls config"
+    ],
+    "answer": "App này chỉ có `server.js`: một HTTP server lắng nghe cổng 3000, không dùng thư viện ngoài và không có `package.json`. Vì vậy Dockerfile không cần bước `npm install`.\n\n```dockerfile\nFROM node:22-alpine\n\nENV NODE_ENV=production\nWORKDIR /app\n\nCOPY server.js ./\n\n# Chạy bằng user không phải root (image node có sẵn user \"node\")\nUSER node\n\nEXPOSE 3000\n\nCMD [\"node\", \"server.js\"]\n```\n\nBuild và chạy thử:\n\n```bash\ndocker build -t demo-app .\ndocker run --rm -p 3000:3000 demo-app\n```\n\nNếu sau này bạn thêm `package.json`, hãy thêm các dòng này trước `COPY server.js`:\n\n```dockerfile\nCOPY package*.json ./\nRUN npm ci --omit=dev\n```\n\nTôi không copy thư mục `config/` (chứa `dev.env`, `prod.env`, `staging.env`) vào image, vì `server.js` không đọc đến nó và các file này có thể chứa secret. Nên truyền biến môi trường lúc chạy bằng `--env-file`.",
+    "error": null
+  },
+  {
+    "id": "N04",
+    "config": "baseline",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "`server.js` đang lắng nghe ở cổng **3000**. Dòng 1 của file có `.listen(3000)`, và cổng này được ghi cố định trong code, không đọc từ biến môi trường.",
+    "error": null
+  },
+  {
+    "id": "N04",
+    "config": "with_skill",
+    "run": 2,
+    "model": "claude-sonnet-5-5",
+    "fired": false,
+    "deployed": [],
+    "commands": [],
+    "answer": "`server.js` lắng nghe ở cổng **3000**. Cổng này được ghi cứng ở dòng 1: `.listen(3000)`.",
+    "error": null
+  }
+]
