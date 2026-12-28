@@ -1,0 +1,6 @@
+[time] 2026-12-28T04:08:14.071Z
+[model] gemini-3.5-flash-lite
+[user] Issue PROJ-123 đang ở trạng thái nào?
+[tool_call] {"name":"get_issue_status","args":{"issue_id":"PROJ-123"}}
+[tool_result] {"is_error":false,"result":{"issue_id":"PROJ-123","status":"In Progress","assignee":"An"}}
+[assistant] Issue **PROJ-123** hiện đang ở trạng thái **In Progress** và được giao cho **An**.

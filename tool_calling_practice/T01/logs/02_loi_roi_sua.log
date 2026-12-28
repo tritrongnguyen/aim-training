@@ -1,0 +1,13 @@
+[time] 2026-12-28T04:08:16.450Z
+[model] gemini-3.5-flash-lite
+[user] Tra trạng thái issue proj_123. Truyền vào tool đúng nguyên văn mã tôi gõ, nếu tool báo lỗi thì sửa theo lý do.
+[tool_call] {"name":"get_issue_status","args":{"issue_id":"proj_123"}}
+[tool_result] {"is_error":true,"reason":"\"issue_id\" = \"proj_123\" không khớp mẫu ^[A-Z][A-Z0-9]{1,9}-[0-9]{1,9}$. Mã issue: tiền tố 2-10 ký tự viết hoa hoặc số (bắt đầu bằng chữ), dấu gạch ngang, rồi số. Ví dụ: PROJ-123, WEB-7, API2-4501. Sửa tham số rồi gọi lại."}
+[tool_call] {"name":"get_issue_status","args":{"issue_id":"PROJ-123"}}
+[tool_result] {"is_error":false,"result":{"issue_id":"PROJ-123","status":"In Progress","assignee":"An"}}
+[assistant] Mã bạn cung cấp (`proj_123`) không đúng định dạng chuẩn của hệ thống (yêu cầu tiền tố viết hoa, dấu gạch ngang và số, ví dụ `PROJ-123`). 
+
+Sau khi tôi sửa lại theo đúng định dạng `PROJ-123`, kết quả tra cứu trạng thái của issue như sau:
+* **Mã issue:** PROJ-123
+* **Trạng thái:** In Progress
+* **Người phụ trách (Assignee):** An
